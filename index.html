@@ -1,1 +1,533 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Core Immunity Center - Personalized wellness consultations, IV wellness services and health education in Abuja, Nigeria.">
+<title>Core Immunity Center | Simplicity in Wellness</title>
+
+<style>
+:root {
+  --green: #173f32;
+  --deep: #102c24;
+  --gold: #c5a66b;
+  --cream: #f7f7f1;
+  --white: #ffffff;
+  --text: #26352e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+}
+
+a { text-decoration: none; }
+
+header {
+  background: var(--white);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 15px #0000000d;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: normal;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--gold); }
+
+.book {
+  background: var(--green);
+  color: white !important;
+  padding: 11px 19px;
+  border-radius: 3px;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg, rgba(12,43,33,.94), rgba(12,43,33,.45)),
+    url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 80px 9%;
+  color: white;
+}
+
+.hero-content { max-width: 650px; }
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 6vw, 67px);
+  line-height: 1.15;
+  font-weight: normal;
+  margin: 22px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #eeeeea;
+  max-width: 540px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--deep);
+  padding: 14px 25px;
+  font-weight: bold;
+  border-radius: 3px;
+  margin: 5px 7px 5px 0;
+}
+
+.button.outline {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+section { padding: 85px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title small {
+  color: #9c7c43;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.section-title h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 37px;
+  font-weight: normal;
+  margin-top: 10px;
+}
+
+.section-title p {
+  max-width: 600px;
+  margin: 12px auto;
+  color: #68746d;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  background: white;
+}
+
+.about img {
+  width: 100%;
+  min-height: 340px;
+  object-fit: cover;
+}
+
+.about h2 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 38px;
+  line-height: 1.3;
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+.about p { margin-bottom: 15px; }
+
+.services { background: var(--cream); }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.service-card {
+  background: white;
+  padding: 32px 25px;
+  border-bottom: 3px solid var(--gold);
+  transition: transform .2s;
+}
+
+.service-card:hover { transform: translateY(-5px); }
+
+.service-card .number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.service-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 12px 0;
+}
+
+.service-card p {
+  color: #68746d;
+  font-size: 14px;
+}
+
+.banner {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 75px 8%;
+}
+
+.banner h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.banner p {
+  max-width: 650px;
+  margin: auto auto 22px;
+  color: #e0e8e1;
+}
+
+.education {
+  background: white;
+  text-align: center;
+}
+
+.education h2 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 35px;
+  font-weight: normal;
+}
+
+.education p {
+  max-width: 650px;
+  margin: 15px auto;
+  color: #68746d;
+}
+
+.contact {
+  background: var(--cream);
+  text-align: center;
+}
+
+.contact-details {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-top: 3px solid var(--gold);
+}
+
+.contact-details p { margin: 12px 0; }
+
+.contact-details a { color: var(--green); }
+
+footer {
+  background: var(--deep);
+  color: white;
+  text-align: center;
+  padding: 35px 8%;
+}
+
+footer p {
+  color: #cbd6ce;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #cbd6ce;
+  max-width: 700px;
+  margin: 15px auto;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #198754;
+  color: white;
+  padding: 13px 19px;
+  border-radius: 30px;
+  z-index: 20;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #0003;
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  nav {
+    width: 100%;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 5px 0;
+  }
+  nav a { white-space: nowrap; }
+  .hero { min-height: 520px; padding: 65px 7%; }
+  .about { grid-template-columns: 1fr; gap: 25px; }
+  .service-grid { grid-template-columns: 1fr; }
+  section { padding: 65px 7%; }
+  .section-title h2 { font-size: 31px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">
+    CORE IMMUNITY CENTER
+    <span>SIMPLICITY IN WELLNESS</span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#education">Health Tips</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="book">Book Now</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Welcome to Core Immunity Center</div>
+    <h1>Your Wellness.<br>Our Priority.</h1>
+    <p>
+      A personalized approach to wellness, preventive
+      health and vitality. Discover a more thoughtful
+      way to care for your health.
+    </p>
+    <a class="button" href="#contact">Book a Consultation</a>
+    <a class="button outline" href="#about">Discover Our Center</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
+    alt="Healthcare professional in a clinical setting">
+  </div>
+
+  <div>
+    <div class="eyebrow">Who We Are</div>
+    <h2>Wellness Designed Around You.</h2>
+    <p>
+      Core Immunity Center is a wellness-focused
+      healthcare center committed to personalized
+      care, health education and supporting healthier
+      lifestyle choices.
+    </p>
+    <p>
+      We believe wellness should be thoughtful,
+      accessible and centered on the individual.
+      Every wellness journey deserves attention,
+      guidance and care.
+    </p>
+    <a href="#contact" class="button">Get in Touch</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <small>WHAT WE OFFER</small>
+    <h2>Our Wellness Services</h2>
+    <p>Explore our wellness services and discover
+    opportunities to take a more active role in your health.</p>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="number">01</div>
+      <h3>IV Wellness Services</h3>
+      <p>Explore our range of IV wellness services,
+      with individual assessment and professional
+      guidance on suitability.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">02</div>
+      <h3>Wellness Consultation</h3>
+      <p>Personalized wellness discussions and
+      guidance to help you understand your health
+      goals and care options.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">03</div>
+      <h3>Home & Office Services</h3>
+      <p>Enquire about our available home and
+      office wellness service appointments
+      in Abuja.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">04</div>
+      <h3>Health Screening</h3>
+      <p>Enquire about health assessment and
+      screening options to support informed
+      wellness decisions.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">05</div>
+      <h3>Health Education</h3>
+      <p>Practical health information and
+      wellness education to encourage
+      healthier everyday choices.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="number">06</div>
+      <h3>Wellness Lifestyle</h3>
+      <p>Discover wellness approaches focused
+      on healthy habits, recovery and
+      overall wellbeing.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="banner">
+  <h2>Your Health Deserves Attention.</h2>
+  <p>
+    Take the first step towards a more intentional
+    wellness journey. Speak with our team today.
+  </p>
+  <a class="button" href="https://wa.me/2347012727807">
+    Speak With Us
+  </a>
+</div>
+
+<section class="education" id="education">
+  <div class="eyebrow">Knowledge Is Empowerment</div>
+  <h2>Make Your Health a Priority.</h2>
+  <p>
+    Explore practical health information, wellness
+    insights and educational resources from
+    Core Immunity Center.
+  </p>
+  <a class="button" href="https://www.instagram.com/coreimmunitycenter/">
+    Follow Us on Instagram
+  </a>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <small>LET'S CONNECT</small>
+    <h2>Book a Consultation</h2>
+    <p>Have a question or want to make an appointment?
+    Our team would be happy to hear from you.</p>
+  </div>
+
+  <div class="contact-details">
+    <p><strong>Phone / WhatsApp</strong></p>
+    <p><a href="https://wa.me/2347012727807">
+      +234 701 272 7807</a></p>
+
+    <p><strong>Email</strong></p>
+    <p><a href="mailto:coreimmunitycenter@gmail.com">
+      coreimmunitycenter@gmail.com</a></p>
+
+    <p><strong>Location</strong></p>
+    <p>594 David Jemibowen Crescent, Apo, Abuja, Nigeria.</p>
+
+    <a class="button" href="https://wa.me/2347012727807">
+      Book via WhatsApp
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo" style="color:white">
+    CORE IMMUNITY CENTER
+    <span>SIMPLICITY IN WELLNESS</span>
+  </div>
+
+  <p>Personalized Wellness. Thoughtful Care.</p>
+
+  <p class="disclaimer">
+    Information on this website is for general
+    educational purposes and is not a substitute
+    for medical advice, diagnosis or treatment.
+    All clinical services are subject to individual
+    assessment and suitability.
+  </p>
+
+  <p>© 2026 Core Immunity Center. All rights reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2347012727807">
+  WhatsApp Us
+</a>
+
+</body>
+</html>
+
