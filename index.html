@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Core Immunity Center - Personalized wellness consultations, IV wellness services and health education in Abuja, Nigeria.">
+<meta name="description" content="Core Immunity Center - Personalized wellness consultations, IV wellness services, health education, and The Wellness Room home installations in Abuja, Nigeria.">
 <title>Core Immunity Center | Simplicity in Wellness</title>
 
 <style>
@@ -12,9 +11,11 @@
   --green: #173f32;
   --deep: #102c24;
   --gold: #c5a66b;
+  --gold-light: #e5d3ad;
   --cream: #f7f7f1;
   --white: #ffffff;
   --text: #26352e;
+  --muted: #5f6e66;
 }
 
 * {
@@ -34,36 +35,55 @@ body {
 
 a { text-decoration: none; }
 
+/* HEADER & LOGO */
 header {
   background: var(--white);
-  padding: 18px 7%;
+  padding: 14px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 15px #0000000d;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: var(--green);
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: 1px;
 }
 
-.logo span {
+.logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: #000;
+  border-radius: 6px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.logo-text span {
   display: block;
-  color: var(--gold);
+  color: #9c7c43;
   font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: normal;
+  letter-spacing: 2.5px;
+  font-weight: bold;
+  margin-top: 3px;
 }
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -71,52 +91,58 @@ nav a {
   color: var(--green);
   font-size: 13px;
   font-weight: 600;
+  transition: color 0.2s;
 }
 
-nav a:hover { color: var(--gold); }
+nav a:hover { color: #9c7c43; }
 
 .book {
   background: var(--green);
   color: white !important;
-  padding: 11px 19px;
-  border-radius: 3px;
+  padding: 10px 18px;
+  border-radius: 4px;
 }
 
+.book:hover {
+  background: var(--deep);
+}
+
+/* HERO */
 .hero {
-  min-height: 570px;
+  min-height: 580px;
   background:
-    linear-gradient(90deg, rgba(12,43,33,.94), rgba(12,43,33,.45)),
+    linear-gradient(90deg, rgba(12, 43, 33, 0.94), rgba(12, 43, 33, 0.5)),
     url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85');
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;
-  padding: 80px 9%;
+  padding: 80px 8%;
   color: white;
 }
 
-.hero-content { max-width: 650px; }
+.hero-content { max-width: 660px; }
 
 .eyebrow {
   color: var(--gold);
   text-transform: uppercase;
-  letter-spacing: 4px;
+  letter-spacing: 3.5px;
   font-size: 12px;
   font-weight: bold;
 }
 
 .hero h1 {
   font-family: Georgia, serif;
-  font-size: clamp(40px, 6vw, 67px);
+  font-size: clamp(38px, 5.5vw, 64px);
   line-height: 1.15;
   font-weight: normal;
-  margin: 22px 0;
+  margin: 20px 0;
 }
 
 .hero p {
   font-size: 17px;
   color: #eeeeea;
-  max-width: 540px;
+  max-width: 550px;
   margin-bottom: 30px;
 }
 
@@ -126,8 +152,17 @@ nav a:hover { color: var(--gold); }
   color: var(--deep);
   padding: 14px 25px;
   font-weight: bold;
-  border-radius: 3px;
-  margin: 5px 7px 5px 0;
+  font-size: 14px;
+  border-radius: 4px;
+  margin: 5px 8px 5px 0;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .button.outline {
@@ -140,29 +175,31 @@ section { padding: 85px 8%; }
 
 .section-title {
   text-align: center;
-  margin-bottom: 42px;
+  margin-bottom: 45px;
 }
 
 .section-title small {
   color: #9c7c43;
   letter-spacing: 3px;
   font-weight: bold;
+  text-transform: uppercase;
 }
 
 .section-title h2 {
   color: var(--green);
   font-family: Georgia, serif;
-  font-size: 37px;
+  font-size: 36px;
   font-weight: normal;
   margin-top: 10px;
 }
 
 .section-title p {
-  max-width: 600px;
-  margin: 12px auto;
-  color: #68746d;
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--muted);
 }
 
+/* ABOUT */
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -173,34 +210,40 @@ section { padding: 85px 8%; }
 
 .about img {
   width: 100%;
-  min-height: 340px;
+  min-height: 360px;
   object-fit: cover;
+  border-radius: 6px;
 }
 
 .about h2 {
   font-family: Georgia, serif;
   color: var(--green);
-  font-size: 38px;
+  font-size: 36px;
   line-height: 1.3;
   font-weight: normal;
   margin: 15px 0;
 }
 
-.about p { margin-bottom: 15px; }
+.about p {
+  margin-bottom: 16px;
+  color: var(--text);
+}
 
+/* SERVICES */
 .services { background: var(--cream); }
 
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 23px;
+  gap: 24px;
 }
 
 .service-card {
   background: white;
-  padding: 32px 25px;
+  padding: 32px 26px;
   border-bottom: 3px solid var(--gold);
-  transition: transform .2s;
+  border-radius: 4px;
+  transition: transform 0.2s;
 }
 
 .service-card:hover { transform: translateY(-5px); }
@@ -208,21 +251,114 @@ section { padding: 85px 8%; }
 .service-card .number {
   color: var(--gold);
   font-family: Georgia, serif;
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .service-card h3 {
   color: var(--green);
   font-family: Georgia, serif;
-  font-size: 22px;
+  font-size: 21px;
   margin: 12px 0;
 }
 
 .service-card p {
-  color: #68746d;
+  color: var(--muted);
   font-size: 14px;
 }
 
+/* THE WELLNESS ROOM FEATURE SECTION */
+.wellness-room {
+  background: var(--deep);
+  color: white;
+}
+
+.wellness-room-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.wellness-room h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: normal;
+  line-height: 1.25;
+  margin: 14px 0 18px;
+  color: white;
+}
+
+.wellness-room p {
+  color: #dce5df;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.equipment-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 26px 0 30px;
+}
+
+.equipment-item {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.equipment-item strong {
+  display: block;
+  color: var(--gold-light);
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.equipment-item span {
+  font-size: 13px;
+  color: #cbd6ce;
+  line-height: 1.4;
+  display: block;
+}
+
+.wellness-room-visual {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 166, 107, 0.35);
+  padding: 36px 30px;
+  border-radius: 6px;
+}
+
+.wellness-room-visual h3 {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 14px;
+}
+
+.wellness-steps {
+  list-style: none;
+  margin-top: 18px;
+}
+
+.wellness-steps li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: #e6ede8;
+}
+
+.wellness-steps li:last-child {
+  border-bottom: none;
+}
+
+.wellness-steps strong {
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+/* BANNER */
 .banner {
   background: var(--green);
   color: white;
@@ -232,17 +368,18 @@ section { padding: 85px 8%; }
 
 .banner h2 {
   font-family: Georgia, serif;
-  font-size: 38px;
+  font-size: 36px;
   font-weight: normal;
   margin-bottom: 15px;
 }
 
 .banner p {
   max-width: 650px;
-  margin: auto auto 22px;
+  margin: 0 auto 24px;
   color: #e0e8e1;
 }
 
+/* EDUCATION */
 .education {
   background: white;
   text-align: center;
@@ -253,49 +390,136 @@ section { padding: 85px 8%; }
   color: var(--green);
   font-size: 35px;
   font-weight: normal;
+  margin-top: 10px;
 }
 
 .education p {
   max-width: 650px;
-  margin: 15px auto;
-  color: #68746d;
+  margin: 15px auto 24px;
+  color: var(--muted);
 }
 
+/* CONTACT & BOOKING */
 .contact {
   background: var(--cream);
-  text-align: center;
 }
 
-.contact-details {
-  max-width: 650px;
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 35px;
+  max-width: 980px;
   margin: auto;
-  background: white;
-  padding: 35px;
-  border-top: 3px solid var(--gold);
 }
 
-.contact-details p { margin: 12px 0; }
+.contact-details,
+.booking-form {
+  background: white;
+  padding: 36px;
+  border-top: 3px solid var(--gold);
+  border-radius: 4px;
+  text-align: left;
+}
 
-.contact-details a { color: var(--green); }
+.contact-details h3,
+.booking-form h3 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
 
+.info-block {
+  margin-bottom: 18px;
+}
+
+.info-block strong {
+  display: block;
+  color: var(--green);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-block p,
+.info-block a {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.info-block a:hover {
+  color: #9c7c43;
+  text-decoration: underline;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dcd7;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #fcfcfa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+/* FOOTER */
 footer {
   background: var(--deep);
   color: white;
   text-align: center;
-  padding: 35px 8%;
+  padding: 40px 8%;
+}
+
+.footer-brand {
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.footer-brand span {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: normal;
+  margin-top: 4px;
 }
 
 footer p {
   color: #cbd6ce;
   font-size: 13px;
-  margin: 8px 0;
+  margin: 10px 0;
 }
 
 .disclaimer {
   font-size: 12px;
-  color: #cbd6ce;
-  max-width: 700px;
-  margin: 15px auto;
+  color: #aab8af;
+  max-width: 720px;
+  margin: 16px auto;
 }
 
 .whatsapp {
@@ -304,31 +528,52 @@ footer p {
   right: 20px;
   background: #198754;
   color: white;
-  padding: 13px 19px;
+  padding: 13px 20px;
   border-radius: 30px;
-  z-index: 20;
+  z-index: 90;
   font-weight: bold;
-  box-shadow: 0 4px 15px #0003;
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
-@media(max-width: 750px) {
+.whatsapp:hover {
+  background: #146c43;
+}
+
+@media(max-width: 850px) {
+  .about,
+  .wellness-room-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 650px) {
   header {
-    padding: 15px 5%;
+    padding: 12px 5%;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 10px;
   }
   nav {
     width: 100%;
     overflow-x: auto;
-    gap: 18px;
-    padding: 5px 0;
+    gap: 16px;
+    padding: 6px 0 2px;
   }
   nav a { white-space: nowrap; }
-  .hero { min-height: 520px; padding: 65px 7%; }
-  .about { grid-template-columns: 1fr; gap: 25px; }
-  .service-grid { grid-template-columns: 1fr; }
-  section { padding: 65px 7%; }
-  .section-title h2 { font-size: 31px; }
+  .hero { min-height: 500px; padding: 60px 7%; }
+  .service-grid,
+  .equipment-list {
+    grid-template-columns: 1fr;
+  }
+  section { padding: 65px 6%; }
+  .section-title h2,
+  .wellness-room h2,
+  .about h2 { font-size: 29px; }
 }
 </style>
 </head>
@@ -336,22 +581,20 @@ footer p {
 <body>
 
 <header>
-
-<a href="#home" class="logo">
-  <img src="core-logo.webp"
-       alt="Core Immunity Center"
-       style="width:65px;height:65px;object-fit:contain;vertical-align:middle;margin-right:12px;background:#000;">
-  CORE IMMUNITY CENTER
-  <span>SIMPLICITY IN WELLNESS</span>
-</a>
-
+  <a href="#home" class="logo">
+    <img src="core-logo.webp" alt="Core Immunity Center Logo">
+    <div class="logo-text">
+      CORE IMMUNITY CENTER
+      <span>SIMPLICITY IN WELLNESS</span>
+    </div>
+  </a>
 
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#services">Services</a>
+    <a href="#wellness-room">The Wellness Room</a>
     <a href="#education">Health Tips</a>
-    <a href="#contact">Contact</a>
     <a href="#contact" class="book">Book Now</a>
   </nav>
 </header>
@@ -363,35 +606,32 @@ footer p {
     <div class="eyebrow">Welcome to Core Immunity Center</div>
     <h1>Your Wellness.<br>Our Priority.</h1>
     <p>
-      A personalized approach to wellness, preventive
-      health and vitality. Discover a more thoughtful
-      way to care for your health.
+      A personalized approach to wellness, preventive health, and vitality.
+      Discover a more thoughtful way to care for your health at our center
+      or in the comfort of your home.
     </p>
     <a class="button" href="#contact">Book a Consultation</a>
-    <a class="button outline" href="#about">Discover Our Center</a>
+    <a class="button outline" href="#wellness-room">Explore The Wellness Room</a>
   </div>
 </section>
 
 <section class="about" id="about">
   <div>
     <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
-    alt="Healthcare professional in a clinical setting">
+         alt="Healthcare professional in a clinical setting">
   </div>
 
   <div>
     <div class="eyebrow">Who We Are</div>
     <h2>Wellness Designed Around You.</h2>
     <p>
-      Core Immunity Center is a wellness-focused
-      healthcare center committed to personalized
-      care, health education and supporting healthier
-      lifestyle choices.
+      Core Immunity Center is a wellness-focused healthcare center committed to
+      personalized care, health education, and supporting healthier lifestyle choices.
     </p>
     <p>
-      We believe wellness should be thoughtful,
-      accessible and centered on the individual.
-      Every wellness journey deserves attention,
-      guidance and care.
+      We believe wellness should be thoughtful, accessible, and centered on the
+      individual—whether you visit us in Abuja or let us bring restorative wellness
+      technology directly into your home.
     </p>
     <a href="#contact" class="button">Get in Touch</a>
   </div>
@@ -399,73 +639,116 @@ footer p {
 
 <section class="services" id="services">
   <div class="section-title">
-    <small>WHAT WE OFFER</small>
+    <small>What We Offer</small>
     <h2>Our Wellness Services</h2>
-    <p>Explore our wellness services and discover
-    opportunities to take a more active role in your health.</p>
+    <p>Explore our wellness services and discover opportunities to take a more active role in your health.</p>
   </div>
 
   <div class="service-grid">
-
     <div class="service-card">
       <div class="number">01</div>
       <h3>IV Wellness Services</h3>
-      <p>Explore our range of IV wellness services,
-      with individual assessment and professional
-      guidance on suitability.</p>
+      <p>Explore our range of IV wellness services, with individual assessment and professional guidance on suitability.</p>
     </div>
 
     <div class="service-card">
       <div class="number">02</div>
       <h3>Wellness Consultation</h3>
-      <p>Personalized wellness discussions and
-      guidance to help you understand your health
-      goals and care options.</p>
+      <p>Personalized wellness discussions and nutritional supplement guidance to help you understand your health goals.</p>
     </div>
 
     <div class="service-card">
       <div class="number">03</div>
       <h3>Home & Office Services</h3>
-      <p>Enquire about our available home and
-      office wellness service appointments
-      in Abuja.</p>
+      <p>Enquire about our available home and office wellness service appointments across Abuja.</p>
     </div>
 
     <div class="service-card">
       <div class="number">04</div>
       <h3>Health Screening</h3>
-      <p>Enquire about health assessment and
-      screening options to support informed
-      wellness decisions.</p>
+      <p>Enquire about health assessment and screening options to support informed wellness decisions.</p>
     </div>
 
     <div class="service-card">
       <div class="number">05</div>
       <h3>Health Education</h3>
-      <p>Practical health information and
-      wellness education to encourage
-      healthier everyday choices.</p>
+      <p>Practical health information and wellness education to encourage healthier everyday choices.</p>
     </div>
 
     <div class="service-card">
       <div class="number">06</div>
-      <h3>Wellness Lifestyle</h3>
-      <p>Discover wellness approaches focused
-      on healthy habits, recovery and
-      overall wellbeing.</p>
+      <h3>The Wellness Room</h3>
+      <p>Full sourcing and home installation of personal recovery suites—saunas, red light panels, vibration plates, and more.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wellness-room" id="wellness-room">
+  <div class="wellness-room-grid">
+    <div>
+      <div class="eyebrow">Signature Home Installation</div>
+      <h2>The Wellness Room:<br>A Sanctuary in Every Home.</h2>
+      <p>
+        Just as modern homes feature private cinemas and home gyms, our vision is
+        to bring <strong>The Wellness Room</strong> into every household. We source,
+        supply, and professionally install medical-grade recovery and relaxation
+        equipment tailored to your living space.
+      </p>
+
+      <div class="equipment-list">
+        <div class="equipment-item">
+          <strong>Infrared &amp; Steam Saunas</strong>
+          <span>Detoxification, circulation, and deep relaxation installed to fit your room.</span>
+        </div>
+
+        <div class="equipment-item">
+          <strong>Red Light Therapy</strong>
+          <span>Full-body and targeted panels for cellular recovery, skin health, and vitality.</span>
+        </div>
+
+        <div class="equipment-item">
+          <strong>Vibration Plates</strong>
+          <span>Low-impact lymphatic drainage, muscle activation, and balance support.</span>
+        </div>
+
+        <div class="equipment-item">
+          <strong>Air Compression Suits</strong>
+          <span>Leg and full-body recovery systems to relieve fatigue and improve blood flow.</span>
+        </div>
+
+        <div class="equipment-item" style="grid-column: 1 / -1;">
+          <strong>Dedicated Home Massage Space</strong>
+          <span>Thoughtfully outfitted massage tables, chairs, and calming ambiance for in-home therapy.</span>
+        </div>
+      </div>
+
+      <a class="button" href="#contact" onclick="selectService('The Wellness Room (Home Installation)')">
+        Request a Home Setup Consultation
+      </a>
     </div>
 
+    <div class="wellness-room-visual">
+      <h3>How We Build Your Wellness Room</h3>
+      <p style="font-size: 14px; color: #cbd6ce;">
+        From an unused spare room to a full luxury recovery suite, we handle the entire process end-to-end:
+      </p>
+      <ul class="wellness-steps">
+        <li><strong>01. Space &amp; Goal Assessment:</strong> We evaluate your room dimensions, power needs, and family health goals.</li>
+        <li><strong>02. Equipment Curation:</strong> We recommend and source trusted, durable wellness equipment suited to your budget.</li>
+        <li><strong>03. Delivery &amp; Installation:</strong> Our team handles setup, positioning, and safe installation right in your home.</li>
+        <li><strong>04. Usage &amp; Safety Guidance:</strong> Hands-on orientation so everyone in your home uses each device safely and effectively.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <div class="banner">
   <h2>Your Health Deserves Attention.</h2>
   <p>
-    Take the first step towards a more intentional
-    wellness journey. Speak with our team today.
+    Take the first step towards a more intentional wellness journey. Speak with our team today.
   </p>
-  <a class="button" href="https://wa.me/2347012727807">
-    Speak With Us
+  <a class="button" href="https://wa.me/2347012727807" target="_blank" rel="noopener">
+    Speak With Us on WhatsApp
   </a>
 </div>
 
@@ -473,66 +756,130 @@ footer p {
   <div class="eyebrow">Knowledge Is Empowerment</div>
   <h2>Make Your Health a Priority.</h2>
   <p>
-    Explore practical health information, wellness
-    insights and educational resources from
-    Core Immunity Center.
+    Explore practical health information, wellness insights, and educational
+    resources from Core Immunity Center.
   </p>
-  <a class="button" href="https://www.instagram.com/coreimmunitycenter/">
+  <a class="button" href="https://www.instagram.com/coreimmunitycenter/" target="_blank" rel="noopener">
     Follow Us on Instagram
   </a>
 </section>
 
 <section class="contact" id="contact">
   <div class="section-title">
-    <small>LET'S CONNECT</small>
+    <small>Let's Connect</small>
     <h2>Book a Consultation</h2>
-    <p>Have a question or want to make an appointment?
-    Our team would be happy to hear from you.</p>
+    <p>Have a question, want to book a session, or ready to plan your home Wellness Room? Send us a message below.</p>
   </div>
 
-  <div class="contact-details">
-    <p><strong>Phone / WhatsApp</strong></p>
-    <p><a href="https://wa.me/2347012727807">
-      +234 701 272 7807</a></p>
+  <div class="contact-grid">
+    <div class="contact-details">
+      <h3>Visit or Reach Us</h3>
 
-    <p><strong>Email</strong></p>
-    <p><a href="mailto:coreimmunitycenter@gmail.com">
-      coreimmunitycenter@gmail.com</a></p>
+      <div class="info-block">
+        <strong>Phone / WhatsApp</strong>
+        <p><a href="https://wa.me/2347012727807" target="_blank" rel="noopener">+234 701 272 7807</a></p>
+      </div>
 
-    <p><strong>Location</strong></p>
-    <p>594 David Jemibowen Crescent, Apo, Abuja, Nigeria.</p>
+      <div class="info-block">
+        <strong>Email</strong>
+        <p><a href="mailto:coreimmunitycenter@gmail.com">coreimmunitycenter@gmail.com</a></p>
+      </div>
 
-    <a class="button" href="https://wa.me/2347012727807">
-      Book via WhatsApp
-    </a>
+      <div class="info-block">
+        <strong>Location</strong>
+        <p>594 David Jemibowen Crescent, Apo, Abuja, Nigeria.</p>
+        <p style="margin-top: 5px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=594+David+Jemibowen+Crescent+Apo+Abuja+Nigeria" target="_blank" rel="noopener">
+            View on Google Maps →
+          </a>
+        </p>
+      </div>
+
+      <div class="info-block">
+        <strong>Hours</strong>
+        <p>Monday – Saturday: 9:00 AM – 6:00 PM<br>Sunday: By Appointment</p>
+      </div>
+    </div>
+
+    <form class="booking-form" onsubmit="sendWhatsAppBooking(event)">
+      <h3>Quick WhatsApp Booking</h3>
+
+      <div class="form-group">
+        <label for="clientName">Your Name *</label>
+        <input type="text" id="clientName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="serviceSelect">Service of Interest *</label>
+        <select id="serviceSelect" required>
+          <option value="Wellness Consultation">Wellness Consultation</option>
+          <option value="The Wellness Room (Home Installation)">The Wellness Room (Home Equipment & Installation)</option>
+          <option value="IV Wellness Services">IV Wellness Services</option>
+          <option value="Home & Office Wellness Visit">Home & Office Wellness Visit</option>
+          <option value="Health Screening">Health Screening</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="clientNotes">Preferred Day or Details</label>
+        <textarea id="clientNotes" rows="3" placeholder="E.g., Saturday morning, or tell us about the room you want to set up..."></textarea>
+      </div>
+
+      <button type="submit" class="button" style="width: 100%; text-align: center;">
+        Send Inquiry via WhatsApp
+      </button>
+    </form>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="logo" style="color:white">
+  <div class="footer-brand">
     CORE IMMUNITY CENTER
     <span>SIMPLICITY IN WELLNESS</span>
   </div>
 
-  <p>Personalized Wellness. Thoughtful Care.</p>
+  <p>Personalized Wellness. Thoughtful Care. Home Recovery Spaces.</p>
 
   <p class="disclaimer">
-    Information on this website is for general
-    educational purposes and is not a substitute
-    for medical advice, diagnosis or treatment.
-    All clinical services are subject to individual
+    Information on this website is for general educational purposes and is not a substitute
+    for medical advice, diagnosis, or treatment. All clinical services are subject to individual
     assessment and suitability.
   </p>
 
   <p>© 2026 Core Immunity Center. All rights reserved.</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/2347012727807">
+<a class="whatsapp" href="https://wa.me/2347012727807" target="_blank" rel="noopener">
   WhatsApp Us
 </a>
 
+<script>
+function selectService(serviceName) {
+  const select = document.getElementById('serviceSelect');
+  if (select) {
+    select.value = serviceName;
+  }
+}
+
+function sendWhatsAppBooking(event) {
+  event.preventDefault();
+  const name = document.getElementById('clientName').value.trim();
+  const service = document.getElementById('serviceSelect').value;
+  const notes = document.getElementById('clientNotes').value.trim();
+
+  let message = `Hello Core Immunity Center! My name is ${name}.\nI would like to enquire about: *${service}*.`;
+  if (notes) {
+    message += `\nDetails: ${notes}`;
+  }
+
+  const url = `https://wa.me/2347012727807?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+</script>
+
 </body>
 </html>
+
 
