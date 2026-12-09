@@ -722,6 +722,193 @@ section { padding: 85px 8%; }
 }
 </style>
 
+<!-- CORE IMMUNITY CENTER BOOKING SECTION -->
+
+<section id="book-home-iv" class="booking-section">
+  <div class="booking-container">
+
+    <div class="booking-heading">
+      <span>PERSONALISED WELLNESS</span>
+      <h2>Book Your Home IV Consultation</h2>
+      <p>
+        Enjoy convenient wellness care at your home or office.
+        Submit an enquiry and our team will contact you to arrange
+        your clinical consultation.
+      </p>
+    </div>
+
+    <form id="ivBookingForm">
+
+      <label>Full Name</label>
+      <input type="text" id="clientName"
+        placeholder="Enter your full name" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="clientPhone"
+        placeholder="Your WhatsApp number" required>
+
+      <label>Preferred IV Service</label>
+      <select id="ivService" required>
+        <option value="">Select a service</option>
+        <option>Myers' Cocktail</option>
+        <option>Immunity Boost</option>
+        <option>Glutathione</option>
+        <option>Detox Support</option>
+        <option>High Dose Vitamin C</option>
+        <option>NAD+ Wellness</option>
+      </select>
+
+      <label>Service Location</label>
+      <select id="serviceLocation" required>
+        <option value="">Choose location</option>
+        <option>My Home</option>
+        <option>My Office</option>
+      </select>
+
+      <label>Area / Location in Abuja</label>
+      <input type="text" id="clientAddress"
+        placeholder="e.g. Apo, Wuse, Maitama" required>
+
+      <label>Preferred Appointment Date</label>
+      <input type="date" id="appointmentDate" required>
+
+      <label>Preferred Time</label>
+      <select id="appointmentTime" required>
+        <option value="">Choose preferred time</option>
+        <option>Morning</option>
+        <option>Afternoon</option>
+        <option>Evening</option>
+      </select>
+
+      <button type="submit">
+        SUBMIT BOOKING ENQUIRY →
+      </button>
+
+      <p class="booking-disclaimer">
+        Submission is an enquiry, not a confirmed appointment
+        or guarantee of treatment. Clinical assessment and
+        availability confirmation are required.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<style>
+.booking-section {
+  padding: 70px 20px;
+  background: #fff;
+}
+
+.booking-container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.booking-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.booking-heading span {
+  color: #a47c35;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.booking-heading h2 {
+  font-size: 30px;
+  color: #222;
+  margin: 12px 0;
+}
+
+.booking-heading p {
+  color: #666;
+  line-height: 1.7;
+}
+
+#ivBookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#ivBookingForm label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+#ivBookingForm input,
+#ivBookingForm select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 15px;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+#ivBookingForm button {
+  padding: 17px;
+  background: #a47c35;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-disclaimer {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.6;
+  text-align: center;
+}
+
+</style>
+
+<script>
+document.getElementById("ivBookingForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("clientName").value;
+  const phone = document.getElementById("clientPhone").value;
+  const service = document.getElementById("ivService").value;
+  const location = document.getElementById("serviceLocation").value;
+  const address = document.getElementById("clientAddress").value;
+  const date = document.getElementById("appointmentDate").value;
+  const time = document.getElementById("appointmentTime").value;
+
+  const message =
+`Hello Core Immunity Center!
+
+I would like to make a home IV consultation enquiry.
+
+Name: ${name}
+Phone: ${phone}
+Preferred Service: ${service}
+Location Type: ${location}
+Area: ${address}
+Preferred Date: ${date}
+Preferred Time: ${time}
+
+Please contact me to discuss consultation and availability.`;
+
+  const whatsappLink =
+    "https://wa.me/2347012727807?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappLink, "_blank");
+
+});
+</script>
+
 /* FOOTER */
 footer {
   background: var(--deep);
