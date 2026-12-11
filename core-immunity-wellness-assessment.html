@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A free lifestyle and wellness assessment from Core Immunity Center.">
+<title>Free Digital Wellness Assessment | Core Immunity Center</title>
+<style>
+:root{--ink:#17231f;--green:#1e5a46;--gold:#b89552;--cream:#f7f6f1;--muted:#68736d;--line:#e5e8e2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{width:min(760px,92%);margin:32px auto}.brand{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:12px 0}.intro{color:var(--muted);max-width:620px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin-top:22px;box-shadow:0 8px 30px #17231f0a}
+.small{font-size:13px;color:var(--muted)}.notice{background:#f8f3e8;border-left:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:13px;color:#51452e;margin:18px 0}
+button{border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#edf1ed;color:var(--green)}button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.actions .primary{margin-left:auto}
+.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.track{height:7px;background:#edf0eb;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.domain{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-top:28px}
+.question{font-size:22px;line-height:1.3;margin:8px 0 20px}
+.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:.15s}
+.option:hover{border-color:var(--gold);background:#fcfbf7}.option input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.hidden{display:none!important}.result-score{font-size:48px;font-weight:700;color:var(--green);line-height:1}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.score-card{border:1px solid var(--line);border-radius:12px;padding:14px}.score-card strong{display:block;margin-bottom:5px}.score-card span{color:var(--muted);font-size:13px}
+.result-list{padding-left:20px}.result-list li{margin:8px 0}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin:24px 0 40px}
+a{color:var(--green)}@media(max-width:480px){.actions{flex-wrap:wrap}.actions button{flex:1}.question{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">Core Immunity Center</div>
+  <h1>Free Digital Wellness Assessment</h1>
+  <p class="intro">Take a few minutes to reflect on your everyday routines. Get a simple lifestyle snapshot and practical ideas to support your wellbeing.</p>
+
+  <section class="panel" id="welcome">
+    <h2>Start with your daily habits</h2>
+    <p>This assessment contains 30 short questions about energy, sleep, hydration and nutrition, movement, stress, and recovery.</p>
+    <div class="notice"><strong>Please note:</strong> This is an educational lifestyle reflection tool, not a medical examination, diagnosis, or treatment recommendation. Your answers are processed in this browser and are not sent to Core Immunity Center or stored by this page.</div>
+    <p class="small">Choose the answer that best describes your usual routine over the past 2–4 weeks. There are no perfect answers.</p>
+    <button class="primary" id="startBtn">Start assessment</button>
+  </section>
+
+  <section class="panel hidden" id="quiz">
+    <div class="progress-top"><span id="stepLabel">Question 1 of 30</span><span id="percent">3%</span></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="domain" id="domain"></div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="actions">
+      <button class="secondary" id="backBtn">Back</button>
+      <button class="primary" id="nextBtn" disabled>Next</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="results">
+    <div class="brand">Your wellness snapshot</div>
+    <h2 id="resultTitle">Your lifestyle reflection</h2>
+    <p class="small">This is a general reflection of the habits you selected, not a clinical score or assessment of your health.</p>
+    <div style="margin:24px 0 10px"><div class="result-score" id="totalScore">0/60</div><div class="small" id="scoreBand"></div></div>
+    <h3>Your category overview</h3>
+    <div class="score-grid" id="categoryScores"></div>
+    <h3>Habits worth keeping</h3><ul class="result-list" id="strengths"></ul>
+    <h3>Areas to work on</h3><ul class="result-list" id="focus"></ul>
+    <h3>Your practical next steps</h3><ul class="result-list" id="tips"></ul>
+    <div class="notice">If you have persistent symptoms, a known medical condition, or concerns about your health, speak with a qualified healthcare professional. Do not use this report to start, stop, or change medication, supplements, or IV treatment.</div>
+    <p>Would you like to discuss your wellness goals with our team?</p>
+    <a id="whatsappLink" href="https://wa.me/2347012727807?text=Hello%20Core%20Immunity%20Center%2C%20I%20have%20completed%20the%20free%20Digital%20Wellness%20Assessment%20and%20would%20like%20to%20discuss%20my%20wellness%20goals." target="_blank" rel="noopener"><button class="primary">Discuss my wellness goals on WhatsApp</button></a>
+    <button class="secondary" id="restartBtn" style="margin-left:8px">Retake assessment</button>
+  </section>
+  <div class="footer">Core Immunity Center · Simplicity in wellness</div>
+</main>
+
+<script>
+const questions = [
+{c:"Energy & daily routine",q:"How often do you wake up feeling reasonably refreshed?",o:[["Rarely",0],["Some days",1],["Most days",2]]},
+{c:"Energy & daily routine",q:"How steady is your energy through a typical day?",o:[["I often feel drained",0],["It goes up and down",1],["It is generally steady",2]]},
+{c:"Energy & daily routine",q:"How often do you take short breaks during a busy day?",o:[["Rarely or never",0],["Sometimes",1],["Regularly",2]]},
+{c:"Energy & daily routine",q:"How consistent is your daily routine (meals, rest and activity)?",o:[["Very irregular",0],["Somewhat consistent",1],["Mostly consistent",2]]},
+{c:"Energy & daily routine",q:"How often do you make time for activities that help you feel well?",o:[["Rarely",0],["A few times a week",1],["Most days",2]]},
+
+{c:"Sleep & rest",q:"On most nights, how long do you sleep?",o:[["Less than 5 hours",0],["About 5–6 hours",1],["About 7–9 hours",2]]},
+{c:"Sleep & rest",q:"How would you describe your sleep quality?",o:[["Poor or frequently interrupted",0],["Fair",1],["Generally good",2]]},
+{c:"Sleep & rest",q:"How consistent is your bedtime and wake-up time?",o:[["It changes a lot",0],["Somewhat consistent",1],["Quite consistent",2]]},
+{c:"Sleep & rest",q:"How often do you use a phone, tablet or TV right before trying to sleep?",o:[["Almost every night",0],["Some nights",1],["Rarely or never",2]]},
+{c:"Sleep & rest",q:"Do you usually give yourself enough time to wind down before bed?",o:[["No, I go straight from activity to bed",0],["Sometimes",1],["Yes, most nights",2]]},
+
+{c:"Hydration & nutrition",q:"How regularly do you drink water throughout the day?",o:[["I often forget",0],["I drink when I remember or feel thirsty",1],["I drink regularly through the day",2]]},
+{c:"Hydration & nutrition",q:"How often do you eat vegetables or fruit?",o:[["Less than once a day",0],["About once a day",1],["Several servings across the day",2]]},
+{c:"Hydration & nutrition",q:"How often do you skip meals because you are busy?",o:[["Often",0],["Sometimes",1],["Rarely",2]]},
+{c:"Hydration & nutrition",q:"How often do you include a source of protein in your meals?",o:[["Not often",0],["In some meals",1],["In most main meals",2]]},
+{c:"Hydration & nutrition",q:"How often do you rely on highly processed snacks or fast food instead of balanced meals?",o:[["Most days",0],["A few times a week",1],["Occasionally",2]]},
+
+{c:"Movement & activity",q:"How many days in a typical week do you do at least 30 minutes of movement, such as brisk walking?",o:[["0–1 days",0],["2–3 days",1],["4 or more days",2]]},
+{c:"Movement & activity",q:"How often do you take a movement break if you have been sitting for a long time?",o:[["Rarely",0],["Sometimes",1],["Regularly",2]]},
+{c:"Movement & activity",q:"Do you do activities that build muscle strength, such as bodyweight exercises or resistance training?",o:[["Never or rarely",0],["About once a week",1],["About twice a week or more",2]]},
+{c:"Movement & activity",q:"How often do you choose to walk or use the stairs when practical?",o:[["Rarely",0],["Sometimes",1],["Often",2]]},
+{c:"Movement & activity",q:"How comfortable are you with the amount of movement in your current routine?",o:[["I would like to move much more",0],["It is okay, but could improve",1],["It suits me well",2]]},
+
+{c:"Stress & mental wellbeing",q:"How often do you feel overwhelmed by everyday demands?",o:[["Most days",0],["Some days",1],["Rarely",2]]},
+{c:"Stress & mental wellbeing",q:"How often do you make time for a calming activity (prayer, breathing, reading, music or quiet time)?",o:[["Rarely",0],["Sometimes",1],["Most days",2]]},
+{c:"Stress & mental wellbeing",q:"When you feel stressed, how confident are you in using a healthy coping strategy?",o:[["Not very confident",0],["Somewhat confident",1],["Quite confident",2]]},
+{c:"Stress & mental wellbeing",q:"How often do you connect meaningfully with supportive friends, family or community?",o:[["Rarely",0],["Sometimes",1],["Regularly",2]]},
+{c:"Stress & mental wellbeing",q:"How often do you set boundaries to protect time for rest and personal priorities?",o:[["Rarely",0],["Sometimes",1],["Often",2]]},
+
+{c:"Recovery & healthy habits",q:"How often do you take time to recover after physically or mentally demanding days?",o:[["Rarely",0],["Sometimes",1],["Usually",2]]},
+{c:"Recovery & healthy habits",q:"How often do you spend some time outdoors or in natural daylight?",o:[["Rarely",0],["A few times a week",1],["Most days",2]]},
+{c:"Recovery & healthy habits",q:"How would you describe your usual alcohol intake?",o:[["I drink frequently or more than I intend",0],["I drink occasionally",1],["I do not drink alcohol",2]]},
+{c:"Recovery & healthy habits",q:"If you smoke or use nicotine, how often do you use it?",o:[["Daily or frequently",0],["Occasionally",1],["I do not use nicotine",2]]},
+{c:"Recovery & healthy habits",q:"How often do you plan ahead for healthy routines (shopping, meals, activity or rest)?",o:[["Rarely",0],["Sometimes",1],["Most weeks",2]]}
+];
+
+const domains = [...new Set(questions.map(q=>q.c))];
+let answers = Array(questions.length).fill(null);
+let current = 0;
+const $ = id => document.getElementById(id);
+
+function showQuestion(){
+  const item=questions[current];
+  $("stepLabel").textContent=`Question ${current+1} of ${questions.length}`;
+  const pct=Math.round(((current+1)/questions.length)*100);
+  $("percent").textContent=pct+"%";
+  $("bar").style.width=pct+"%";
+  $("domain").textContent=item.c;
+  $("question").textContent=item.q;
+  $("options").replaceChildren();
+  item.o.forEach((opt,i)=>{
+    const label=document.createElement("label");label.className="option";
+    const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=i;
+    radio.checked=answers[current]===opt[1];
+    radio.addEventListener("change",()=>{answers[current]=opt[1];$("nextBtn").disabled=false;});
+    const span=document.createElement("span");span.textContent=opt[0];
+    label.append(radio,span);$("options").append(label);
+  });
+  $("backBtn").disabled=current===0;
+  $("nextBtn").textContent=current===questions.length-1?"View my results":"Next";
+  $("nextBtn").disabled=answers[current]===null;
+}
+function moveNext(){if(answers[current]===null)return;if(current<questions.length-1){current++;showQuestion()}else showResults()}
+function moveBack(){if(current>0){current--;showQuestion()}}
+function addList(id,items){const ul=$(id);ul.replaceChildren();items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)})}
+
+function showResults(){
+  $("quiz").classList.add("hidden");$("results").classList.remove("hidden");
+  let total=answers.reduce((a,b)=>a+b,0);
+  $("totalScore").textContent=total+"/60";
+  let band,summary;
+  if(total<=24){band="A starting point";summary="Your answers suggest several everyday habits may be worth reviewing. Start with one or two manageable changes rather than trying to change everything at once."}
+  else if(total<=42){band="Building consistency";summary="You have some helpful routines in place. A few targeted changes and more consistency may help strengthen your everyday wellness habits."}
+  else{band="Positive lifestyle foundation";summary="Your answers suggest many supportive habits are already part of your routine. Keep protecting them and look for small ways to maintain consistency."}
+  $("scoreBand").textContent=band+" · "+summary;
+  const categoryData=domains.map(d=>{let vals=questions.map((q,i)=>q.c===d?answers[i]:null).filter(v=>v!==null);return{name:d,score:vals.reduce((a,b)=>a+b,0),max:vals.length*2}});
+  $("categoryScores").replaceChildren();
+  categoryData.forEach(d=>{const card=document.createElement("div");card.className="score-card";const strong=document.createElement("strong");strong.textContent=d.name;const value=document.createElement("div");value.textContent=d.score+"/"+d.max;value.style.fontWeight="700";value.style.color="var(--green)";const note=document.createElement("span");note.textContent=d.score>=8?"A relative strength":d.score>=5?"An opportunity to build consistency":"A useful area to focus on";card.append(strong,value,note);$("categoryScores").append(card)});
+  const strengths=categoryData.filter(d=>d.score>=8).map(d=>d.name+": keep the routines that are working for you.");
+  const focus=categoryData.filter(d=>d.score<8).sort((a,b)=>a.score-b.score).slice(0,3).map(d=>d.name+": consider one small, realistic improvement this week.");
+  addList("strengths",strengths.length?strengths:["Choose one habit you feel is working well and continue practising it consistently."]);
+  addList("focus",focus.length?focus:["Your category scores are relatively balanced. Maintain your current routines and review them regularly."]);
+  const tips=[
+    "Choose one specific habit to improve over the next seven days, then build gradually.",
+    "Aim for regular sleep and wake times, and create a calmer wind-down routine.",
+    "Plan balanced meals, include a variety of fruit and vegetables, and keep water accessible.",
+    "Build movement into your day in ways that are suitable for your ability and circumstances.",
+    "Make room for supportive relationships, relaxation and recovery."
+  ];
+  addList("tips",tips);
+  $("resultTitle").textContent="Your everyday wellness snapshot";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("startBtn").addEventListener("click",()=>{$("welcome").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();window.scrollTo({top:0,behavior:"smooth"})});
+$("nextBtn").addEventListener("click",moveNext);
+$("backBtn").addEventListener("click",moveBack);
+$("restartBtn").addEventListener("click",()=>{answers=Array(questions.length).fill(null);current=0;$("results").classList.add("hidden");$("welcome").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
+</script>
+</body>
+</html>
