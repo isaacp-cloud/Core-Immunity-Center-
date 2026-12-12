@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Core Immunity Center — personalised wellness consultations, home IV enquiries, lifestyle assessment and home recovery spaces.">
+<title>Core Immunity Center | Simplicity in Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --oat: #F3ECE3;
+  --oat-soft: #FAF7F3;
+  --taupe: #6E655F;
+  --taupe-dark: #4E4742;
+  --taupe-light: #8E847D;
+  --sage: #387D49;
+  --white: #FFFFFF;
+  --hairline: rgba(110, 101, 95, 0.16);
+  --display: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--oat);
+  color: var(--taupe);
+  font-weight: 300;
+  line-height: 1.75;
+  padding-bottom: 84px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  width: min(1080px, 90%);
+  margin: 0 auto;
+}
+
+/* Top Sticky Header — Wellth.ae Style */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(243, 236, 227, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+header.scrolled {
+  background: var(--taupe);
+  color: var(--white);
+  border-bottom-color: transparent;
+}
+
+.topbar-nav {
+  height: 78px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.circle-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  opacity: 0.88;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.circle-badge:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.center-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.center-brand img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #111;
+  padding: 2px 5px;
+  margin-bottom: 2px;
+}
+
+.center-brand .brand-name {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+}
+
+.callback-link {
+  justify-self: end;
+  text-align: right;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.callback-link:hover {
+  opacity: 1;
+}
+
+/* Hero Section — Clean Oat Canvas, Centered Focal Visual & Light Rounded Type */
+.hero {
+  min-height: calc(100vh - 158px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 20px 56px;
+  background: var(--oat);
+}
+
+.hero-visual {
+  position: relative;
+  width: min(380px, 84vw);
+  margin: 0 auto 36px;
+}
+
+.hero-capsule {
+  width: 100%;
+  height: 185px;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 28px 50px -18px rgba(78, 71, 66, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(90deg, #dfeae4 0%, #3aa357 100%);
+}
+
+.hero-capsule img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.12);
+}
+
+.hero-capsule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 45%, rgba(22, 66, 35, 0.25) 100%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(38px, 6.5vw, 66px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--taupe);
+  max-width: 760px;
+  margin: 0 auto 20px;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--taupe-light);
+  max-width: 560px;
+  margin: 0 auto 30px;
+  font-weight: 300;
+}
+
+/* Signature "Discover More ---> ( )" Arrow CTA */
+.discover-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--taupe);
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: transform 0.25s ease;
+}
+
+.discover-cta:hover {
+  transform: translateX(4px);
+}
+
+.arrow-circle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--oat-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-circle svg {
+  width: 54px;
+  height: 20px;
+  margin-left: -22px;
+  stroke: var(--taupe);
+  fill: none;
+  stroke-width: 1.2;
+}
+
+/* Mouse Scroll Indicator */
+.scroll-mouse {
+  margin-top: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.72;
+}
+
+.mouse-pill {
+  width: 26px;
+  height: 42px;
+  border: 1.2px solid var(--taupe);
+  border-radius: 20px;
+  position: relative;
+}
+
+.mouse-pill::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 7px;
+  background: var(--taupe);
+  animation: scrollWheel 1.8s infinite ease-in-out;
+}
+
+@keyframes scrollWheel {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  60% { transform: translate(-50%, 8px); opacity: 0.3; }
+}
+
+/* Editorial Sections */
+.section {
+  padding: 76px 0;
+}
+
+.section.soft {
+  background: var(--oat-soft);
+}
+
+.section-media {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto 44px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(78, 71, 66, 0.08);
+}
+
+.section-media img {
+  width: 100%;
+  height: clamp(270px, 46vw, 460px);
+  object-fit: cover;
+}
+
+.editorial-block {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--taupe-light);
+  margin-bottom: 12px;
+  display: block;
+}
+
+h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(34px, 5.5vw, 54px);
+  line-height: 1.18;
+  color: var(--taupe);
+  margin-bottom: 22px;
+}
+
+.editorial-block p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--taupe);
+  margin-bottom: 18px;
+}
+
+.clean-list {
+  list-style: none;
+  margin: 28px auto 34px;
+  max-width: 480px;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+}
+
+.clean-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--display);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clean-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--taupe);
+  flex-shrink: 0;
+}
+
+/* Pill-Shaped Horizontal Carousel (Like Screenshot 4: "When you choose Wellth, you choose") */
+.pill-carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 16px 6vw 28px;
+  scrollbar-width: none;
+}
+
+.pill-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-card {
+  flex: 0 0 250px;
+  scroll-snap-align: center;
+  text-align: center;
+}
+
+.pill-oval {
+  width: 240px;
+  height: 145px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  box-shadow: 0 14px 30px rgba(78, 71, 66, 0.1);
+}
+
+.pill-oval img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pill-card:hover .pill-oval img {
+  transform: scale(1.06);
+}
+
+.pill-card h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--taupe);
+  margin-bottom: 8px;
+}
+
+.pill-card p {
+  font-size: 13.5px;
+  color: var(--taupe-light);
+  line-height: 1.6;
+}
+
+/* Services & IV Grid */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.soft-card {
+  background: var(--oat-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 32px 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.soft-card:hover {
+  transform: translateY(-3px);
+  background: var(--white);
+}
+
+.soft-card .num {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--taupe-light);
+  margin-bottom: 10px;
+}
+
+.soft-card h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--taupe);
+  margin-bottom: 10px;
+}
+
+.soft-card p {
+  font-size: 14.5px;
+  color: var(--taupe-light);
+  margin-bottom: 18px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--taupe-dark);
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.note-box {
+  max-width: 740px;
+  margin: 34px auto 0;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: var(--oat-soft);
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--taupe-light);
+  text-align: center;
+}
+
+/* Buttons */
+.btn-taupe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--taupe);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid var(--taupe);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-taupe:hover {
+  background: var(--taupe-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--taupe);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--taupe);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: var(--taupe);
+  color: var(--white);
+}
+
+/* Digital Wellness Assessment Box */
+.assess-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--oat-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  padding: clamp(26px, 5vw, 48px);
+}
+
+.assess-shell h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.notice {
+  background: var(--oat);
+  border-left: 3px solid var(--taupe);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  margin: 20px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.track {
+  height: 5px;
+  background: var(--oat);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: var(--taupe);
+  transition: width 0.3s ease;
+}
+
+.domain {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--taupe-light);
+  margin-top: 24px;
+}
+
+.question {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 8px 0 22px;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.option:hover {
+  border-color: var(--taupe);
+}
+
+.option input {
+  accent-color: var(--taupe);
+  width: 17px;
+  height: 17px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.score {
+  font-family: var(--display);
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 14px 0 6px;
+}
+
+.scoregrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 18px 0 28px;
+}
+
+.scorecard {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.scorecard strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 14px;
+}
+
+.scorecard span {
+  font-size: 12.5px;
+  color: var(--taupe-light);
+}
+
+.resultlist {
+  padding-left: 20px;
+  margin: 10px 0 22px;
+}
+
+.resultlist li {
+  margin: 8px 0;
+}
+
+/* Forms */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-box {
+  background: var(--oat-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 26px;
+  padding: 34px 28px;
+}
+
+.form-box h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.field {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.field label {
+  display: block;
+  font-family: var(--display);
+  font-size: 13.5px;
+  margin-bottom: 6px;
+  color: var(--taupe-dark);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--white);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  color: var(--taupe-dark);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--taupe);
+}
+
+/* FAQ Accordion */
+.faq {
+  max-width: 740px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--hairline);
+  padding: 20px 4px;
+}
+
+.faq summary {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.faq details[open] summary::after {
+  content: '−';
+}
+
+.faq p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--taupe-light);
+}
+
+/* Signature Wellth.ae Footer — Social Rounded Squares, Underline Email Input, Centered Info */
+footer {
+  background: var(--oat);
+  padding: 64px 20px 44px;
+  text-align: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.social-sq {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--taupe);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.social-sq:hover {
+  transform: translateY(-2px);
+  background: var(--taupe-dark);
+}
+
+.social-sq svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.seeker-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.35;
+  max-width: 420px;
+  margin: 0 auto 28px;
+}
+
+.underline-form {
+  max-width: 380px;
+  margin: 0 auto 44px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--taupe-light);
+  padding-bottom: 8px;
+}
+
+.underline-form input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--taupe-dark);
+  padding: 6px 4px;
+}
+
+.underline-form input::placeholder {
+  color: var(--taupe-light);
+}
+
+.underline-form input:focus {
+  outline: none;
+}
+
+.underline-submit {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--taupe);
+  color: var(--white);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.footer-details {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.footer-details a {
+  display: inline-block;
+  border-bottom: 1px solid var(--taupe);
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.footer-legal {
+  max-width: 680px;
+  margin: 26px auto 0;
+  font-size: 12.5px;
+  color: var(--taupe-light);
+}
+
+/* Signature Floating Bottom Dock — Menu | Call | Book Now | Specialists | WhatsApp */
+.bottom-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(620px, 100%);
+  z-index: 60;
+  background: var(--taupe);
+  color: var(--white);
+  border-radius: 22px 22px 0 0;
+  padding: 10px 8px 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  box-shadow: 0 -8px 30px rgba(45, 40, 36, 0.22);
+}
+
+.dock-item {
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 4px 2px;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dock-item:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.dock-item svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Full-Screen Slide-Up Navigation Drawer (Like Screenshot 6) */
+.menu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: var(--oat);
+  padding: 28px 28px 110px;
+  overflow-y: auto;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.menu-drawer.hidden {
+  display: none;
+}
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.close-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--taupe);
+  cursor: pointer;
+}
+
+.close-line-btn::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--taupe);
+}
+
+.drawer-group {
+  margin-bottom: 32px;
+}
+
+.drawer-group-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--taupe-dark);
+  margin-bottom: 14px;
+}
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-links a {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 300;
+  color: var(--taupe);
+  transition: padding-left 0.2s ease;
+}
+
+.drawer-links a:hover {
+  padding-left: 8px;
+  color: var(--taupe-dark);
+}
+
+/* Assistant Modal */
+.chatbox {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  width: min(360px, calc(100vw - 32px));
+  z-index: 65;
+  background: var(--oat-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(45, 40, 36, 0.22);
+  overflow: hidden;
+}
+
+.chathead {
+  background: var(--taupe);
+  color: var(--white);
+  padding: 14px 18px;
+  font-family: var(--display);
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbody {
+  padding: 14px;
+  max-height: 240px;
+  overflow-y: auto;
+  font-size: 13.5px;
+}
+
+.bubble {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+
+.chatchoices {
+  display: grid;
+  gap: 7px;
+  padding: 0 14px 14px;
+}
+
+.chatchoices button {
+  border: 1px solid var(--hairline);
+  background: var(--white);
+  color: var(--taupe-dark);
+  padding: 9px 12px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 13.5px;
+}
+
+.chatclose {
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 780px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .callback-link {
+    font-size: 13.5px;
+  }
+  .center-brand .brand-name {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER (Wellth.ae Layout: Left Circle Badge | Center Logo | Right Request a Callback) -->
+<header id="siteHeader">
+  <div class="wrap topbar-nav">
+    <div>
+      <a href="#assessment" class="circle-badge" title="Free Digital Wellness Assessment">30Q</a>
+    </div>
+    <a href="#home" class="center-brand">
+      <img src="core-logo.webp" alt="Core Immunity Center logo" onerror="this.style.display='none'">
+      <span class="brand-name">core immunity</span>
+    </a>
+    <a href="#contact" class="callback-link">Request a<br>Callback</a>
+  </div>
+</header>
+
+<main id="home">
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-visual">
+      <div class="hero-capsule">
+        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85" alt="Natural botanical wellness capsule">
+      </div>
+    </div>
+    <h1>Wellness, thoughtfully<br>brought closer to you.</h1>
+    <p class="hero-sub">Personalised wellness consultations, professionally supervised IV service enquiries, and thoughtfully designed recovery spaces for your home or office.</p>
+    <a href="#about" class="discover-cta">
+      <span>Discover More</span>
+      <span class="arrow-circle">
+        <svg viewBox="0 0 60 20"><line x1="0" y1="10" x2="54" y2="10"/><polyline points="46,3 54,10 46,17"/></svg>
+      </span>
+    </a>
+    <a href="#about" class="scroll-mouse" aria-label="Scroll down">
+      <div class="mouse-pill"></div>
+      <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="1,1 7,7 13,1"/></svg>
+    </a>
+  </section>
+
+  <!-- EDITORIAL SECTION 1: WELCOME / ABOUT -->
+  <section class="section soft" id="about">
+    <div class="wrap">
+      <div class="section-media">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85" alt="Calm minimalist wellness consultation lounge" loading="lazy">
+      </div>
+      <div class="editorial-block">
+        <span class="eyebrow">Welcome to Core</span>
+        <h2>Wellness should feel considered, personal and accessible.</h2>
+        <p>Core Immunity Center brings together personalised wellness conversations, home and office service enquiries, health education, and recovery-space planning.</p>
+        <p>We believe in starting with the individual. Every clinical service enquiry is reviewed for suitability, and treatment decisions are made only after appropriate assessment by qualified professionals.</p>
+        <ul class="clean-list">
+          <li>Personalised wellness consultations</li>
+          <li>Home and office IV service enquiries</li>
+          <li>Home recovery and wellness-room planning</li>
+          <li>Practical lifestyle education</li>
+        </ul>
+        <a href="#contact" class="discover-cta">
+          <span>Speak with our team</span>
+          <span class="arrow-circle">
+            <svg viewBox="0 0 60 20"><line x1="0" y1="10" x2="54" y2="10"/><polyline points="46,3 54,10 46,17"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL SECTION 2: THE WELLNESS ROOM -->
+  <section class="section" id="wellness-room">
+    <div class="wrap">
+      <div class="section-media">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85" alt="Modern serene clinical and recovery suite" loading="lazy">
+      </div>
+      <div class="editorial-block">
+        <span class="eyebrow">The Wellness Room</span>
+        <h2>Bring a considered recovery experience into your home.</h2>
+        <p>We help clients explore wellness equipment and plan a dedicated space for relaxation, recovery and everyday wellbeing. Equipment images are illustrative examples of product types, not a claim that every item is currently in stock.</p>
+        <p>From equipment curation to delivery and setup enquiries, the goal is to create a space that fits your home, preferences and budget.</p>
+      </div>
+    </div>
+
+    <!-- Horizontal Pill-Oval Carousel (Matching Wellth.ae Screenshot 4) -->
+    <div class="pill-carousel" style="margin-top:36px;">
+      <div class="pill-card">
+        <div class="pill-oval">
+          <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt="Vibration and movement platforms" loading="lazy">
+        </div>
+        <h3>Vibration &amp; movement platforms</h3>
+        <p>Equipment options for movement and recovery spaces.</p>
+      </div>
+      <div class="pill-card">
+        <div class="pill-oval">
+          <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=800&q=80" alt="Sauna and heat experiences" loading="lazy">
+        </div>
+        <h3>Sauna &amp; heat experiences</h3>
+        <p>Explore home sauna and relaxation options.</p>
+      </div>
+      <div class="pill-card">
+        <div class="pill-oval">
+          <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80" alt="Massage and recovery space" loading="lazy">
+        </div>
+        <h3>Massage &amp; recovery space</h3>
+        <p>Plan a calm space for rest and recovery.</p>
+      </div>
+      <div class="pill-card">
+        <div class="pill-oval">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Recovery accessories" loading="lazy">
+        </div>
+        <h3>Recovery accessories</h3>
+        <p>Discuss compression, light and other device options.</p>
+      </div>
+    </div>
+
+    <div class="wrap editorial-block" style="margin-top:16px;">
+      <a href="#contact" class="btn-taupe" onclick="chooseGeneral('The Wellness Room (Home Equipment & Installation)')">Enquire about a Wellness Room</a>
+      <p style="font-size:13px;color:var(--taupe-light);margin-top:18px;">Equipment use should be guided by manufacturer instructions and individual health considerations. Some devices may not be suitable for everyone.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section soft" id="services">
+    <div class="wrap">
+      <div class="editorial-block">
+        <span class="eyebrow">What we offer</span>
+        <h2>When you choose Core,<br>you choose</h2>
+        <p>Explore our service areas and contact the team to discuss your needs and the next appropriate step.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="soft-card">
+          <div>
+            <div class="num">01 · CONSULTATION</div>
+            <h3>Wellness Consultation</h3>
+            <p>A conversation about your goals, routines and priorities to help identify an appropriate next step.</p>
+          </div>
+          <a href="#contact" class="card-link" onclick="chooseGeneral('Wellness Consultation')">Enquire →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">02 · HOME &amp; OFFICE</div>
+            <h3>IV Wellness Services</h3>
+            <p>Enquire about available IV services. Eligibility and clinical suitability are determined after assessment.</p>
+          </div>
+          <a href="#iv-services" class="card-link">Explore IV options →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">03 · RECOVERY SPACE</div>
+            <h3>The Wellness Room</h3>
+            <p>Explore equipment selection, home recovery-space planning, delivery and installation enquiries.</p>
+          </div>
+          <a href="#contact" class="card-link" onclick="chooseGeneral('The Wellness Room (Home Equipment & Installation)')">Enquire →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">04 · EDUCATION</div>
+            <h3>Health &amp; Wellness Education</h3>
+            <p>Accessible information to support informed conversations and everyday wellbeing habits.</p>
+          </div>
+          <a href="https://www.instagram.com/coreimmunitycenter/" target="_blank" rel="noopener" class="card-link">Follow insights →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">05 · SCREENING</div>
+            <h3>Health Screening Enquiry</h3>
+            <p>Tell us what you would like to discuss and our team can guide you on available options.</p>
+          </div>
+          <a href="#contact" class="card-link" onclick="chooseGeneral('Health Screening')">Enquire →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">06 · PERSONAL SUPPORT</div>
+            <h3>Home &amp; Office Wellness Visit</h3>
+            <p>Ask about arranging a wellness visit at your preferred home or workplace location.</p>
+          </div>
+          <a href="#contact" class="card-link" onclick="chooseGeneral('Home & Office Wellness Visit')">Enquire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV SERVICES -->
+  <section class="section" id="iv-services">
+    <div class="wrap">
+      <div class="editorial-block">
+        <span class="eyebrow">Home &amp; office enquiries</span>
+        <h2>Our IV Services</h2>
+        <p>Explore the services you can ask us about. All IV services require appropriate clinical assessment and professional oversight.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="soft-card">
+          <div>
+            <div class="num">01</div>
+            <h3>Myers' Cocktail</h3>
+            <p>A vitamin and mineral infusion option used in selected clinical settings following individual assessment.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('Myers' Cocktail')">Enquire &amp; book →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">02</div>
+            <h3>Immunity Boost</h3>
+            <p>An individually assessed nutritional support option discussed in the context of your health needs.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('Immunity Boost')">Enquire &amp; book →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">03</div>
+            <h3>Glutathione</h3>
+            <p>Discuss glutathione service options, clinical considerations and suitability with our team.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('Glutathione')">Enquire &amp; book →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">04</div>
+            <h3>Detox Support</h3>
+            <p>Personalised hydration and wellness enquiry for clients seeking supportive care.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('Detox Support')">Enquire &amp; book →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">05</div>
+            <h3>High Dose Vitamin C</h3>
+            <p>Vitamin C infusion enquiries, with eligibility, dosage and safety determined clinically.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('High Dose Vitamin C')">Enquire &amp; book →</a>
+        </div>
+        <div class="soft-card">
+          <div>
+            <div class="num">06</div>
+            <h3>NAD+ Wellness</h3>
+            <p>Learn about NAD+ options and discuss potential benefits, risks and suitability.</p>
+          </div>
+          <a href="#book-home-iv" class="card-link" onclick="chooseIV('NAD+ Wellness')">Enquire &amp; book →</a>
+        </div>
+      </div>
+
+      <div class="note-box">An enquiry is not a prescription, confirmed appointment or guarantee of treatment. Clinical assessment, professional oversight and availability confirmation are required.</div>
+    </div>
+  </section>
+
+  <!-- FREE DIGITAL WELLNESS ASSESSMENT -->
+  <section class="section soft" id="assessment">
+    <div class="wrap">
+      <div class="editorial-block" style="margin-bottom:36px;">
+        <span class="eyebrow">A complimentary starting point</span>
+        <h2>Free Digital Wellness Assessment</h2>
+        <p>Reflect on your everyday routines and receive a simple lifestyle snapshot with practical ideas to support your wellbeing.</p>
+      </div>
+
+      <div class="assess-shell">
+        <section id="welcome">
+          <h3>Start with your daily habits</h3>
+          <p>This assessment contains 30 short questions about energy, sleep, hydration and nutrition, movement, stress, and recovery.</p>
+          <div class="notice"><strong>Please note:</strong> This is an educational lifestyle reflection tool, not a medical examination, diagnosis, or treatment recommendation. Your answers are processed in this browser and are not sent to Core Immunity Center or stored by this page.</div>
+          <p style="font-size:14px;color:var(--taupe-light);margin-bottom:24px;">Choose the answer that best describes your usual routine over the past 2–4 weeks. There are no perfect answers.</p>
+          <button class="btn-taupe" id="startBtn" type="button">Start assessment</button>
+        </section>
+
+        <section id="quiz" class="hidden">
+          <div class="progress-top">
+            <span id="stepLabel">Question 1 of 30</span>
+            <span id="percent">3%</span>
+          </div>
+          <div class="track"><div class="bar" id="bar"></div></div>
+          <div class="domain" id="domain"></div>
+          <h3 class="question" id="question"></h3>
+          <div class="options" id="options"></div>
+          <div class="actions">
+            <button class="btn-outline" id="backBtn" type="button">Back</button>
+            <button class="btn-taupe" id="nextBtn" type="button" disabled>Next</button>
+          </div>
+        </section>
+
+        <section id="results" class="hidden">
+          <span class="eyebrow">Your wellness snapshot</span>
+          <h3 id="resultTitle">Your lifestyle reflection</h3>
+          <p style="font-size:14px;color:var(--taupe-light);">This is a general reflection of the habits you selected, not a clinical score or assessment of your health.</p>
+          <div>
+            <div class="score" id="totalScore">0/60</div>
+            <div style="font-size:14px;color:var(--taupe-light);margin-bottom:22px;" id="scoreBand"></div>
+          </div>
+          <h3>Your category overview</h3>
+          <div class="scoregrid" id="categoryScores"></div>
+          <h3>Habits worth keeping</h3>
+          <ul class="resultlist" id="strengths"></ul>
+          <h3>Areas to work on</h3>
+          <ul class="resultlist" id="focus"></ul>
+          <h3>Your practical next steps</h3>
+          <ul class="resultlist" id="tips"></ul>
+          <div class="notice">If you have persistent symptoms, a known medical condition, or concerns about your health, speak with a qualified healthcare professional. Do not use this report to start, stop, or change medication, supplements, or IV treatment.</div>
+          <p style="margin-bottom:16px;">Would you like to discuss your wellness goals with our team?</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn-taupe" id="whatsappLink" target="_blank" rel="noopener" href="https://wa.me/2347012727807">Discuss my wellness goals on WhatsApp</a>
+            <button class="btn-outline" id="restartBtn" type="button">Retake assessment</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING & ENQUIRY FORMS -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="editorial-block" style="margin-bottom:44px;">
+        <span class="eyebrow">Let's connect</span>
+        <h2>Your health deserves attention.</h2>
+        <p>Take the first step towards a more intentional wellness journey. Choose a service enquiry or book your home IV consultation directly via WhatsApp.</p>
+      </div>
+
+      <div class="two-col">
+        <!-- Quick WhatsApp Enquiry -->
+        <form class="form-box" id="generalForm">
+          <h3>Quick WhatsApp Booking</h3>
+          <div class="field">
+            <label for="generalName">Your name *</label>
+            <input id="generalName" required placeholder="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="generalService">Service of interest *</label>
+            <select id="generalService" required>
+              <option value="Wellness Consultation">Wellness Consultation</option>
+              <option value="The Wellness Room (Home Equipment & Installation)">The Wellness Room (Home Equipment &amp; Installation)</option>
+              <option value="IV Wellness Services">IV Wellness Services</option>
+              <option value="Home & Office Wellness Visit">Home &amp; Office Wellness Visit</option>
+              <option value="Health Screening">Health Screening</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="generalNotes">Preferred day or details</label>
+            <textarea id="generalNotes" rows="4" placeholder="Tell us briefly what you need..."></textarea>
+          </div>
+          <button class="btn-taupe" style="width:100%;" type="submit">Send enquiry via WhatsApp</button>
+          <p style="font-size:12.5px;color:var(--taupe-light);margin-top:14px;">Monday – Saturday: 9:00 AM – 6:00 PM · Sunday: By Appointment. Service availability and clinical suitability are confirmed by the team.</p>
+        </form>
+
+        <!-- Home IV Consultation Form -->
+        <form class="form-box" id="ivBookingForm">
+          <h3 id="book-home-iv">Book Your Home IV Consultation</h3>
+          <div class="field">
+            <label for="ivName">Full name *</label>
+            <input id="ivName" required placeholder="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="ivPhone">Phone number *</label>
+            <input id="ivPhone" type="tel" required placeholder="Your WhatsApp number">
+          </div>
+          <div class="field">
+            <label for="ivService">Preferred IV service *</label>
+            <select id="ivService" required>
+              <option value="">Select a service</option>
+              <option>Myers' Cocktail</option>
+              <option>Immunity Boost</option>
+              <option>Glutathione</option>
+              <option>Detox Support</option>
+              <option>High Dose Vitamin C</option>
+              <option>NAD+ Wellness</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="serviceLocation">Service location *</label>
+            <select id="serviceLocation" required>
+              <option value="">Choose location</option>
+              <option>My Home</option>
+              <option>My Office</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="clientAddress">Area / location in Abuja *</label>
+            <input id="clientAddress" required placeholder="e.g. Apo, Wuse, Maitama">
+          </div>
+          <div class="field">
+            <label for="appointmentDate">Preferred appointment date *</label>
+            <input id="appointmentDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="appointmentTime">Preferred time *</label>
+            <select id="appointmentTime" required>
+              <option value="">Choose preferred time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+          <button class="btn-taupe" style="width:100%;" type="submit">Submit booking enquiry →</button>
+          <p style="font-size:12.5px;color:var(--taupe-light);margin-top:14px;">Submission is an enquiry, not a confirmed appointment or guarantee of treatment. Clinical assessment and availability confirmation are required.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section soft" id="faq">
+    <div class="wrap">
+      <div class="editorial-block">
+        <span class="eyebrow">Helpful information</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Can I book an IV service directly?</summary>
+          <p>You can send an enquiry using the form. The team will contact you to arrange an appropriate clinical assessment. An enquiry does not confirm treatment.</p>
+        </details>
+        <details>
+          <summary>Is the digital wellness assessment a medical test?</summary>
+          <p>No. It is a lifestyle reflection tool based on the answers you select. It does not diagnose conditions or prescribe treatment.</p>
+        </details>
+        <details>
+          <summary>Can Core help me plan a Wellness Room at home?</summary>
+          <p>Yes. Use the general enquiry form and choose The Wellness Room to discuss equipment selection, planning and installation options.</p>
+        </details>
+        <details>
+          <summary>Does the website chat assistant provide medical advice?</summary>
+          <p>No. It answers basic questions about the website and services and can direct you to our team. It does not diagnose or recommend treatment.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SIGNATURE FOOTER (Matching Wellth.ae Screenshot 5) -->
+<footer>
+  <div class="social-row">
+    <a href="https://www.instagram.com/coreimmunitycenter/" target="_blank" rel="noopener" class="social-sq" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+    </a>
+    <a href="https://wa.me/2347012727807" target="_blank" rel="noopener" class="social-sq" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+    </a>
+    <a href="mailto:coreimmunitycenter@gmail.com" class="social-sq" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+  </div>
+
+  <p class="seeker-title">Yes, I am a seeker of<br>Core Wellness.</p>
+
+  <form class="underline-form" id="quickConnectForm">
+    <input type="text" id="quickTopic" placeholder="Your name or wellness goal" required>
+    <button type="submit" class="underline-submit" aria-label="Send to WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>
+    </button>
+  </form>
+
+  <div class="footer-details">
+    <div>Core Immunity Center</div>
+    <div>Simplicity in Wellness</div>
+    <div>Abuja, Nigeria · Home &amp; Office Services</div>
+    <div>+234 701 272 7807</div>
+    <div>coreimmunitycenter@gmail.com</div>
+    <a href="#book-home-iv">Book a Consultation</a>
+  </div>
+
+  <div class="footer-legal">
+    <p>Personalised Wellness. Thoughtful Care. Home Recovery Spaces.</p>
+    <p style="margin-top:8px;">Information on this website is for general educational purposes and is not a substitute for medical advice, diagnosis or treatment. All clinical services are subject to individual assessment and suitability.</p>
+    <p style="margin-top:8px;">© 2026 Core Immunity Center. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- SLIDE-UP FULL-SCREEN MENU DRAWER (Matching Wellth.ae Screenshot 6) -->
+<div class="menu-drawer hidden" id="menuDrawer">
+  <div class="drawer-top">
+    <button type="button" class="close-line-btn" id="closeDrawerBtn">Close</button>
+    <a href="#assessment" class="circle-badge" onclick="closeDrawer()">30Q</a>
+  </div>
+
+  <div class="drawer-group">
+    <div class="drawer-group-title">Core Immunity Center</div>
+    <div class="drawer-links">
+      <a href="#about" onclick="closeDrawer()">About Core</a>
+      <a href="#wellness-room" onclick="closeDrawer()">The Wellness Room</a>
+      <a href="#assessment" onclick="closeDrawer()">Free Digital Wellness Assessment</a>
+      <a href="#faq" onclick="closeDrawer()">Frequently Asked Questions</a>
+    </div>
+  </div>
+
+  <div class="drawer-group">
+    <div class="drawer-group-title">Core Specialties &amp; IV Services</div>
+    <div class="drawer-links">
+      <a href="#services" onclick="closeDrawer()">Wellness Consultation</a>
+      <a href="#book-home-iv" onclick="chooseIV('Myers' Cocktail');closeDrawer()">Myers' Cocktail</a>
+      <a href="#book-home-iv" onclick="chooseIV('Immunity Boost');closeDrawer()">Immunity Boost</a>
+      <a href="#book-home-iv" onclick="chooseIV('Glutathione');closeDrawer()">Glutathione</a>
+      <a href="#book-home-iv" onclick="chooseIV('Detox Support');closeDrawer()">Detox Support</a>
+      <a href="#book-home-iv" onclick="chooseIV('High Dose Vitamin C');closeDrawer()">High Dose Vitamin C</a>
+      <a href="#book-home-iv" onclick="chooseIV('NAD+ Wellness');closeDrawer()">NAD+ Wellness</a>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ASSISTANT BOX -->
+<div class="chatbox hidden" id="chatbox">
+  <div class="chathead">
+    <span>Core Wellness Assistant</span>
+    <button class="chatclose" id="chatClose" type="button">×</button>
+  </div>
+  <div class="chatbody" id="chatbody">
+    <div class="bubble">Hello! I'm the Core website assistant. I can help with basic information about our services, bookings and assessment. I don't provide diagnosis or treatment advice.</div>
+  </div>
+  <div class="chatchoices">
+    <button type="button" data-chat="booking">How do I book?</button>
+    <button type="button" data-chat="assessment">Tell me about the free assessment</button>
+    <button type="button" data-chat="wellness">What is The Wellness Room?</button>
+    <button type="button" data-chat="human">Speak to the Core team</button>
+  </div>
+</div>
+
+<!-- SIGNATURE BOTTOM FLOATING DOCK: Menu | Call | Book Now | Specialists | WhatsApp -->
+<nav class="bottom-dock" aria-label="Quick navigation">
+  <button type="button" class="dock-item" id="menuToggleBtn">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
+    <span>Menu</span>
+  </button>
+  <a href="tel:+2347012727807" class="dock-item">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
+  </a>
+  <a href="#book-home-iv" class="dock-item">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="0.8" fill="currentColor"/><circle cx="12" cy="14" r="0.8" fill="currentColor"/><circle cx="16" cy="14" r="0.8" fill="currentColor"/><circle cx="8" cy="18" r="0.8" fill="currentColor"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
+    <span>Book Now</span>
+  </a>
+  <button type="button" class="dock-item" id="chatToggle">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Assistant</span>
+  </button>
+  <a href="https://wa.me/2347012727807" target="_blank" rel="noopener" class="dock-item">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</nav>
+
+<script>
+// Header color transition on scroll (matches Wellth.ae oat -> warm taupe bar)
+const siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 120) {
+    siteHeader.classList.add('scrolled');
+  } else {
+    siteHeader.classList.remove('scrolled');
+  }
+});
+
+// Full-screen Menu Drawer
+const menuDrawer = document.getElementById('menuDrawer');
+document.getElementById('menuToggleBtn').addEventListener('click', () => {
+  menuDrawer.classList.toggle('hidden');
+});
+document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+  menuDrawer.classList.add('hidden');
+});
+function closeDrawer() {
+  menuDrawer.classList.add('hidden');
+}
+
+// Service pre-selection helpers
+function chooseIV(service) {
+  const s = document.getElementById('ivService');
+  if (s) s.value = service;
+}
+function chooseGeneral(service) {
+  const s = document.getElementById('generalService');
+  if (s) s.value = service;
+}
+
+// WhatsApp Form Submissions
+document.getElementById('generalForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('generalName').value.trim();
+  const service = document.getElementById('generalService').value;
+  const notes = document.getElementById('generalNotes').value.trim();
+  let msg = `Hello Core Immunity Center! My name is ${name}.
+I would like to enquire about: ${service}.`;
+  if (notes) msg += `
+Details: ${notes}`;
+  window.open('https://wa.me/2347012727807?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+document.getElementById('ivBookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const msg = `Hello Core Immunity Center!
+
+I would like to make a home IV consultation enquiry.
+
+Name: ${v('ivName')}
+Phone: ${v('ivPhone')}
+Preferred Service: ${v('ivService')}
+Location Type: ${v('serviceLocation')}
+Area: ${v('clientAddress')}
+Preferred Date: ${v('appointmentDate')}
+Preferred Time: ${v('appointmentTime')}
+
+Please contact me to discuss consultation and availability.`;
+  window.open('https://wa.me/2347012727807?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+document.getElementById('quickConnectForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const topic = document.getElementById('quickTopic').value.trim();
+  const msg = `Hello Core Immunity Center! ${topic}`;
+  window.open('https://wa.me/2347012727807?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+// 30-Question Digital Wellness Assessment (Browser-Only)
+const questions = [
+  {c:'Energy & daily routine',q:'How often do you wake up feeling reasonably refreshed?',o:[['Rarely',0],['Some days',1],['Most days',2]]},
+  {c:'Energy & daily routine',q:'How steady is your energy through a typical day?',o:[['I often feel drained',0],['It goes up and down',1],['It is generally steady',2]]},
+  {c:'Energy & daily routine',q:'How often do you take short breaks during a busy day?',o:[['Rarely or never',0],['Sometimes',1],['Regularly',2]]},
+  {c:'Energy & daily routine',q:'How consistent is your daily routine (meals, rest and activity)?',o:[['Very irregular',0],['Somewhat consistent',1],['Mostly consistent',2]]},
+  {c:'Energy & daily routine',q:'How often do you make time for activities that help you feel well?',o:[['Rarely',0],['A few times a week',1],['Most days',2]]},
+  {c:'Sleep & rest',q:'On most nights, how long do you sleep?',o:[['Less than 5 hours',0],['About 5–6 hours',1],['About 7–9 hours',2]]},
+  {c:'Sleep & rest',q:'How would you describe your sleep quality?',o:[['Poor or frequently interrupted',0],['Fair',1],['Generally good',2]]},
+  {c:'Sleep & rest',q:'How consistent is your bedtime and wake-up time?',o:[['It changes a lot',0],['Somewhat consistent',1],['Quite consistent',2]]},
+  {c:'Sleep & rest',q:'How often do you use a phone, tablet or TV right before trying to sleep?',o:[['Almost every night',0],['Some nights',1],['Rarely or never',2]]},
+  {c:'Sleep & rest',q:'Do you usually give yourself enough time to wind down before bed?',o:[['No, I go straight from activity to bed',0],['Sometimes',1],['Yes, most nights',2]]},
+  {c:'Hydration & nutrition',q:'How regularly do you drink water throughout the day?',o:[['I often forget',0],['I drink when I remember or feel thirsty',1],['I drink regularly through the day',2]]},
+  {c:'Hydration & nutrition',q:'How often do you eat vegetables or fruit?',o:[['Less than once a day',0],['About once a day',1],['Several servings across the day',2]]},
+  {c:'Hydration & nutrition',q:'How often do you skip meals because you are busy?',o:[['Often',0],['Sometimes',1],['Rarely',2]]},
+  {c:'Hydration & nutrition',q:'How often do you include a source of protein in your meals?',o:[['Not often',0],['In some meals',1],['In most main meals',2]]},
+  {c:'Hydration & nutrition',q:'How often do you rely on highly processed snacks or fast food instead of balanced meals?',o:[['Most days',0],['A few times a week',1],['Occasionally',2]]},
+  {c:'Movement & activity',q:'How many days in a typical week do you do at least 30 minutes of movement, such as brisk walking?',o:[['0–1 days',0],['2–3 days',1],['4 or more days',2]]},
+  {c:'Movement & activity',q:'How often do you take a movement break if you have been sitting for a long time?',o:[['Rarely',0],['Sometimes',1],['Regularly',2]]},
+  {c:'Movement & activity',q:'Do you do activities that build muscle strength, such as bodyweight exercises or resistance training?',o:[['Never or rarely',0],['About once a week',1],['About twice a week or more',2]]},
+  {c:'Movement & activity',q:'How often do you choose to walk or use the stairs when practical?',o:[['Rarely',0],['Sometimes',1],['Often',2]]},
+  {c:'Movement & activity',q:'How comfortable are you with the amount of movement in your current routine?',o:[['I would like to move much more',0],['It is okay, but could improve',1],['It suits me well',2]]},
+  {c:'Stress & mental wellbeing',q:'How often do you feel overwhelmed by everyday demands?',o:[['Most days',0],['Some days',1],['Rarely',2]]},
+  {c:'Stress & mental wellbeing',q:'How often do you make time for a calming activity (prayer, breathing, reading, music or quiet time)?',o:[['Rarely',0],['Sometimes',1],['Most days',2]]},
+  {c:'Stress & mental wellbeing',q:'When you feel stressed, how confident are you in using a healthy coping strategy?',o:[['Not very confident',0],['Somewhat confident',1],['Quite confident',2]]},
+  {c:'Stress & mental wellbeing',q:'How often do you connect meaningfully with supportive friends, family or community?',o:[['Rarely',0],['Sometimes',1],['Regularly',2]]},
+  {c:'Stress & mental wellbeing',q:'How often do you set boundaries to protect time for rest and personal priorities?',o:[['Rarely',0],['Sometimes',1],['Often',2]]},
+  {c:'Recovery & healthy habits',q:'How often do you take time to recover after physically or mentally demanding days?',o:[['Rarely',0],['Sometimes',1],['Usually',2]]},
+  {c:'Recovery & healthy habits',q:'How often do you spend some time outdoors or in natural daylight?',o:[['Rarely',0],['A few times a week',1],['Most days',2]]},
+  {c:'Recovery & healthy habits',q:'How would you describe your usual alcohol intake?',o:[['I drink frequently or more than I intend',0],['I drink occasionally',1],['I do not drink alcohol',2]]},
+  {c:'Recovery & healthy habits',q:'If you smoke or use nicotine, how often do you use it?',o:[['Daily or frequently',0],['Occasionally',1],['I do not use nicotine',2]]},
+  {c:'Recovery & healthy habits',q:'How often do you plan ahead for healthy routines (shopping, meals, activity or rest)?',o:[['Rarely',0],['Sometimes',1],['Most weeks',2]]}
+];
+
+const domains = [...new Set(questions.map(q => q.c))];
+let answers = Array(questions.length).fill(null);
+let current = 0;
+const $ = id => document.getElementById(id);
+
+function showQuestion() {
+  const item = questions[current];
+  const pct = Math.round((current + 1) / questions.length * 100);
+  $('stepLabel').textContent = `Question ${current + 1} of ${questions.length}`;
+  $('percent').textContent = pct + '%';
+  $('bar').style.width = pct + '%';
+  $('domain').textContent = item.c;
+  $('question').textContent = item.q;
+  $('options').replaceChildren();
+
+  item.o.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'answer';
+    radio.value = i;
+    radio.checked = answers[current] === opt[1];
+    radio.addEventListener('change', () => {
+      answers[current] = opt[1];
+      $('nextBtn').disabled = false;
+    });
+    const span = document.createElement('span');
+    span.textContent = opt[0];
+    label.append(radio, span);
+    $('options').append(label);
+  });
+
+  $('backBtn').disabled = current === 0;
+  $('nextBtn').textContent = current === questions.length - 1 ? 'View my results' : 'Next';
+  $('nextBtn').disabled = answers[current] === null;
+}
+
+function addList(id, items) {
+  const ul = $(id);
+  ul.replaceChildren();
+  items.forEach(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    ul.append(li);
+  });
+}
+
+function showResults() {
+  $('quiz').classList.add('hidden');
+  $('results').classList.remove('hidden');
+  const total = answers.reduce((a, b) => a + b, 0);
+  $('totalScore').textContent = total + '/60';
+
+  let band, summary;
+  if (total <= 24) {
+    band = 'A starting point';
+    summary = 'Your answers suggest several everyday habits may be worth reviewing. Start with one or two manageable changes rather than trying to change everything at once.';
+  } else if (total <= 42) {
+    band = 'Building consistency';
+    summary = 'You have some helpful routines in place. A few targeted changes and more consistency may help strengthen your everyday wellness habits.';
+  } else {
+    band = 'Positive lifestyle foundation';
+    summary = 'Your answers suggest many supportive habits are already part of your routine. Keep protecting them and look for small ways to maintain consistency.';
+  }
+  $('scoreBand').textContent = band + ' · ' + summary;
+
+  const data = domains.map(d => {
+    const vals = questions.map((q, i) => q.c === d ? answers[i] : null).filter(v => v !== null);
+    return { name: d, score: vals.reduce((a, b) => a + b, 0), max: vals.length * 2 };
+  });
+
+  $('categoryScores').replaceChildren();
+  data.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'scorecard';
+    const strong = document.createElement('strong');
+    strong.textContent = d.name;
+    const value = document.createElement('div');
+    value.textContent = d.score + '/' + d.max;
+    value.style.fontWeight = '600';
+    value.style.margin = '4px 0';
+    const note = document.createElement('span');
+    note.textContent = d.score >= 8 ? 'A relative strength' : d.score >= 5 ? 'An opportunity to build consistency' : 'A useful area to focus on';
+    card.append(strong, value, note);
+    $('categoryScores').append(card);
+  });
+
+  const strengths = data.filter(d => d.score >= 8).map(d => d.name + ': keep the routines that are working for you.');
+  const focus = data.filter(d => d.score < 8).sort((a, b) => a.score - b.score).slice(0, 3).map(d => d.name + ': consider one small, realistic improvement this week.');
+
+  addList('strengths', strengths.length ? strengths : ['Choose one habit you feel is working well and continue practising it consistently.']);
+  addList('focus', focus.length ? focus : ['Your category scores are relatively balanced. Maintain your current routines and review them regularly.']);
+  addList('tips', [
+    'Choose one specific habit to improve over the next seven days, then build gradually.',
+    'Aim for regular sleep and wake times, and create a calmer wind-down routine.',
+    'Plan balanced meals, include a variety of fruit and vegetables, and keep water accessible.',
+    'Build movement into your day in ways that are suitable for your ability and circumstances.',
+    'Make room for supportive relationships, relaxation and recovery.'
+  ]);
+
+  $('resultTitle').textContent = 'Your everyday wellness snapshot';
+  $('whatsappLink').href = 'https://wa.me/2347012727807?text=' + encodeURIComponent('Hello Core Immunity Center, I have completed the free Digital Wellness Assessment and would like to discuss my wellness goals.');
+  $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('startBtn').addEventListener('click', () => {
+  $('welcome').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  showQuestion();
+});
+
+$('nextBtn').addEventListener('click', () => {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    showResults();
+  }
+});
+
+$('backBtn').addEventListener('click', () => {
+  if (current > 0) {
+    current--;
+    showQuestion();
+  }
+});
+
+$('restartBtn').addEventListener('click', () => {
+  answers = Array(questions.length).fill(null);
+  current = 0;
+  $('results').classList.add('hidden');
+  $('welcome').classList.remove('hidden');
+  $('assessment').scrollIntoView({ behavior: 'smooth' });
+});
+
+// FAQ Assistant
+const chatReplies = {
+  booking: 'You can use Quick IV Booking for a home or office IV enquiry, or the Quick WhatsApp Booking form for a consultation, Wellness Room or other service enquiry. Our team will follow up to discuss next steps.',
+  assessment: 'The Free Digital Wellness Assessment contains 30 questions across six lifestyle areas. Your answers are scored in your browser and you receive a lifestyle snapshot with practical suggestions. It is not a medical test.',
+  wellness: 'The Wellness Room is a home recovery-space planning service. You can enquire about equipment options, curation, delivery and installation. Images on this page are illustrative examples.',
+  human: 'You can reach the Core team directly on WhatsApp at +234 701 272 7807 or email coreimmunitycenter@gmail.com.'
+};
+
+$('chatToggle').addEventListener('click', () => $('chatbox').classList.toggle('hidden'));
+$('chatClose').addEventListener('click', () => $('chatbox').classList.add('hidden'));
+
+document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => {
+  const body = $('chatbody');
+  const user = document.createElement('div');
+  user.className = 'bubble';
+  user.style.background = '#F3ECE3';
+  user.textContent = b.textContent;
+  const reply = document.createElement('div');
+  reply.className = 'bubble';
+  reply.textContent = chatReplies[b.dataset.chat];
+  body.append(user, reply);
+  body.scrollTop = body.scrollHeight;
+}));
+</script>
+</body>
+</html>
