@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Core Immunity Center — Physician and nurse-led IV therapy, confidential functional triage, The Wellness Room, Core Mart supplements, and Signature Memberships.">
+<title>Core Immunity Center | Simplicity in Wellness</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          forest: {
+            950: '#091810',
+            900: '#11281B',
+            800: '#193B28',
+            700: '#2D5A3C',
+            100: '#E6EFEA',
+            50: '#F2F6F4'
+          },
+          limecore: {
+            500: '#97D700',
+            400: '#ADE626',
+            100: '#F2FBE0'
+          },
+          ivory: {
+            100: '#EFECE6',
+            50: '#F7F8F4'
+          }
+        },
+        fontFamily: {
+          editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #F7F8F4;
+    color: #1A241E;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-view {
+    display: none;
+    animation: pageFadeIn 0.35s ease forwards;
+  }
+  .page-view.active {
+    display: block;
+  }
+  @keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nav-link.active-nav {
+    color: #11281B;
+    font-weight: 600;
+    position: relative;
+  }
+  .nav-link.active-nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background-color: #97D700;
+    border-radius: 99px;
+  }
+  /* Print-to-PDF Styling for Confidential Consultant Report */
+  @media print {
+    header, footer, .no-print, #mobileMenuDrawer, #consultFloatBtn {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    .page-view {
+      display: none !important;
+    }
+    #page-triage {
+      display: block !important;
+    }
+    #triageReportCard {
+      box-shadow: none !important;
+      border: 1px solid #CCCCCC !important;
+      padding: 0 !important;
+    }
+    .print-dark {
+      background-color: #11281B !important;
+      color: #FFFFFF !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body class="bg-ivory-50 text-forest-950 flex flex-col min-h-screen">
+
+  <!-- TOP EDITORIAL NAVIGATION BAR (Zero Bottom Mobile App Dock) -->
+  <header class="sticky top-0 z-50 bg-ivory-50/95 backdrop-blur-md border-b border-forest-900/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#11281B"/>
+          <path d="M27 38C18 36 12 29 12 21C19 21 25 26 27 34" stroke="#97D700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 36C23 26 23 15 29 8C35 15 35 26 30 36" stroke="#97D700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 38C32 29 38 23 45 23C45 31 39 37 30 38Z" stroke="#97D700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M37 22C42 18 49 19 52 24C54 27 53 30 55 32C56 33 55 35 53 35C53 37 54 38 52 39C53 41 52 43 49 43C47 43 46 45 46 48" stroke="#97D700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="leading-none">
+          <span class="block font-bold text-lg tracking-[0.22em] text-forest-900">CORE</span>
+          <span class="block text-[9.5px] font-semibold tracking-[0.24em] text-forest-700 mt-1">IMMUNITY CENTER</span>
+        </div>
+      </a>
+
+      <!-- Desktop Page Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-forest-800/85" aria-label="Main Navigation">
+        <a href="#home" data-route="home" onclick="navigateTo('home')" class="nav-link hover:text-forest-900 transition-colors">Home</a>
+        <a href="#iv-therapy" data-route="iv-therapy" onclick="navigateTo('iv-therapy')" class="nav-link hover:text-forest-900 transition-colors">IV Therapy</a>
+        <a href="#wellness-room" data-route="wellness-room" onclick="navigateTo('wellness-room')" class="nav-link hover:text-forest-900 transition-colors">Wellness Room</a>
+        <a href="#triage" data-route="triage" onclick="navigateTo('triage')" class="nav-link hover:text-forest-900 transition-colors">Diagnostic Triage</a>
+        <a href="#core-mart" data-route="core-mart" onclick="navigateTo('core-mart')" class="nav-link hover:text-forest-900 transition-colors">Core Mart</a>
+        <a href="#membership" data-route="membership" onclick="navigateTo('membership')" class="nav-link hover:text-forest-900 transition-colors">Membership</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Hamburger Button -->
+      <div class="flex items-center gap-3">
+        <a href="#triage" onclick="navigateTo('triage')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 text-white text-xs font-semibold tracking-wide hover:bg-forest-800 transition-all shadow-sm">
+          <span>Confidential Triage</span>
+          <span class="w-2 h-2 rounded-full bg-limecore-500"></span>
+        </a>
+        <button id="mobileMenuOpenBtn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-xl border border-forest-900/15 text-forest-900 hover:bg-forest-100 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (Top-triggered clean editorial menu) -->
+  <div id="mobileMenuDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobileMenuBackdrop" class="fixed inset-0 bg-forest-950/60 backdrop-blur-sm"></div>
+    <div class="fixed right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-ivory-50 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-forest-900/10">
+          <span class="font-bold tracking-[0.2em] text-forest-900 text-sm">NAVIGATION</span>
+          <button id="mobileMenuCloseBtn" type="button" aria-label="Close navigation menu" class="p-2 rounded-lg text-forest-900 hover:bg-forest-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-2">
+          <a href="#home" onclick="navigateTo('home')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">Home</a>
+          <a href="#iv-therapy" onclick="navigateTo('iv-therapy')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">IV Therapy</a>
+          <a href="#wellness-room" onclick="navigateTo('wellness-room')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">The Wellness Room</a>
+          <a href="#triage" onclick="navigateTo('triage')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">Confidential Diagnostic Triage</a>
+          <a href="#core-mart" onclick="navigateTo('core-mart')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">Core Mart Supplements</a>
+          <a href="#membership" onclick="navigateTo('membership')" class="px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-forest-100 transition-colors">Signature Membership</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-forest-900/10 space-y-3">
+        <a href="https://wa.me/2347012727807" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+          <span>Speak with Clinical Desk</span>
+        </a>
+        <p class="text-xs text-center text-forest-700">Physician &amp; Nurse Supervised Care</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MULTI-PAGE CONTENT CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME (#home)                                                  -->
+    <!-- ===================================================================== -->
+    <div id="page-home" class="page-view active">
+      <!-- Luxury Executive Hero -->
+      <section class="relative bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-limecore-500/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-limecore-500/30 text-limecore-400 text-xs font-semibold tracking-[0.18em] uppercase">
+              <span>Simplicity in Wellness</span>
+              <span>·</span>
+              <span>Physician &amp; Nurse Led</span>
+            </div>
+
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-white">
+              For those carrying the weight of <em class="italic text-limecore-400">ambition.</em>
+            </h1>
+
+            <div class="space-y-1">
+              <p class="text-lg sm:text-xl text-white/85 font-light">Your greatest asset isn’t your schedule.</p>
+              <p class="font-editorial italic text-2xl sm:text-3xl text-limecore-400 inline-block border-b border-limecore-500 pb-1">
+                It’s your vitality.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <span class="px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-limecore-400/35 text-white/95">The entrepreneur.</span>
+              <span class="px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-limecore-400/35 text-white/95">The professional.</span>
+              <span class="px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-limecore-400/35 text-white/95">The mother.</span>
+              <span class="px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-limecore-400/35 text-white/95">The change-maker.</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-4">
+              <a href="#triage" onclick="navigateTo('triage')" class="px-7 py-4 rounded-full bg-limecore-500 text-forest-950 font-semibold text-sm hover:bg-limecore-400 transition-all shadow-lg">
+                Start Confidential Triage →
+              </a>
+              <a href="#iv-therapy" onclick="navigateTo('iv-therapy')" class="px-7 py-4 rounded-full border border-white/35 text-white font-medium text-sm hover:bg-white/10 transition-all">
+                Explore IV Therapy
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border border-limecore-400/30 shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=85" alt="Executive vitality and cellular longevity" class="w-full h-[420px] object-cover">
+              <div class="absolute inset-x-4 bottom-4 bg-forest-950/90 backdrop-blur-md border border-limecore-400/30 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-widest text-limecore-400 font-semibold">Anonymous Clinical Intake</span>
+                  <span class="text-xs text-white/90">Downloadable PDF report for your doctor or nurse</span>
+                </div>
+                <a href="#triage" onclick="navigateTo('triage')" class="shrink-0 px-4 py-2 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+                  Begin
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clinic Philosophy & Multi-Page Directory Cards -->
+      <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-forest-700">Clinical Precision · Calm Hospitality</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl text-forest-900 font-medium leading-tight">
+            Designed around how your cells actually recover.
+          </h2>
+          <p class="text-forest-800/80 text-base sm:text-lg font-light leading-relaxed">
+            Core Immunity Center integrates physician and nurse-supervised intravenous micronutrient therapy, non-invasive photobiomodulation and recovery technologies, and verified cellular supplementation.
+          </p>
+        </div>
+
+        <!-- 5 Dedicated Destinations Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: IV Therapy -->
+          <div class="bg-white rounded-3xl p-8 border border-forest-900/10 hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold tracking-wider uppercase mb-4">01 · Clinical Infusions</span>
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">IV Micronutrient Therapy</h3>
+              <p class="text-sm text-forest-800/75 leading-relaxed mb-6">
+                Direct cellular hydration, Myers’ Cocktail, Glutathione, High-Dose Vitamin C, Iron &amp; B12, and NAD+ protocols administered at home, office, or clinic.
+              </p>
+            </div>
+            <a href="#iv-therapy" onclick="navigateTo('iv-therapy')" class="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-forest-700 pt-4 border-t border-forest-900/10">
+              <span>Explore IV Therapy Page</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Card 2: The Wellness Room -->
+          <div class="bg-white rounded-3xl p-8 border border-forest-900/10 hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold tracking-wider uppercase mb-4">02 · Recovery Sanctuary</span>
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">The Wellness Room</h3>
+              <p class="text-sm text-forest-800/75 leading-relaxed mb-6">
+                Dedicated private recovery suite featuring Red Light &amp; Near-Infrared Photobiomodulation, Infrared Sauna, Air Compression, and HBOT turnkey setups.
+              </p>
+            </div>
+            <a href="#wellness-room" onclick="navigateTo('wellness-room')" class="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-forest-700 pt-4 border-t border-forest-900/10">
+              <span>Enter The Wellness Room</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Card 3: Confidential Diagnostic Triage -->
+          <div class="bg-forest-900 text-white rounded-3xl p-8 border border-forest-800 hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-limecore-500/20 text-limecore-400 text-[11px] font-bold tracking-wider uppercase mb-4">03 · Anonymous Triage</span>
+              <h3 class="font-editorial text-2xl font-semibold text-white mb-2">Confidential Diagnostic Triage</h3>
+              <p class="text-sm text-white/80 leading-relaxed mb-6">
+                No full name required. Complete a 25-point clinical functional evaluation across 5 biological domains and download your PDF report for our doctors.
+              </p>
+            </div>
+            <a href="#triage" onclick="navigateTo('triage')" class="inline-flex items-center gap-2 text-sm font-semibold text-limecore-400 hover:text-limecore-500 pt-4 border-t border-white/15">
+              <span>Start Anonymous Assessment</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Card 4: Core Mart -->
+          <div class="bg-white rounded-3xl p-8 border border-forest-900/10 hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-limecore-100 text-forest-900 text-[11px] font-bold tracking-wider uppercase mb-4">04 · Verified Dispensary</span>
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Core Mart Supplements</h3>
+              <p class="text-sm text-forest-800/75 leading-relaxed mb-6">
+                Original clinical-grade supplements including Molecular Hydrogen Tablets (In Stock), Chelated Iron, Methylated B12, Niacin, Toxin Binders, Omega-3, and Vitamin D3 + K2.
+              </p>
+            </div>
+            <a href="#core-mart" onclick="navigateTo('core-mart')" class="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-forest-700 pt-4 border-t border-forest-900/10">
+              <span>Browse Core Mart</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Card 5: Signature Membership -->
+          <div class="bg-white rounded-3xl p-8 border border-forest-900/10 hover:shadow-xl transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div class="grid sm:grid-cols-2 gap-6 items-center">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold tracking-wider uppercase mb-4">05 · Ongoing Care</span>
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Signature Membership</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-5">
+                  Consistent weekly IV infusions, priority doctor and nurse consultations, member record tracking, and preferred access to The Wellness Room.
+                </p>
+                <a href="#membership" onclick="navigateTo('membership')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                  <span>View Membership Tiers</span>
+                  <span>→</span>
+                </a>
+              </div>
+              <div class="bg-gradient-to-br from-forest-950 to-forest-800 rounded-2xl p-6 text-white border border-limecore-500/30">
+                <div class="text-[10px] tracking-[0.2em] text-limecore-400 font-bold uppercase">Signature Privilege</div>
+                <div class="font-editorial text-2xl mt-1">Weekly Cellular Replenishment</div>
+                <p class="text-xs text-white/75 mt-2 leading-relaxed">
+                  Monthly (₦300,000 · 4 weekly sessions) or Yearly Annual Care (₦1,200,000 · 48 weekly sessions).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Microplastics & Oxidative Stress Awareness Banner -->
+      <section class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl overflow-hidden border border-forest-900/15 shadow-xl bg-forest-900 text-white">
+          <div class="bg-gradient-to-b from-forest-100 to-forest-50 text-forest-900 px-6 py-12 text-center">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-forest-700">Environmental &amp; Cellular Defence</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-medium mt-2 mb-6">Microplastics are everywhere.</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+              <span class="px-5 py-2 rounded-full bg-white border border-forest-900/15 text-sm font-semibold shadow-sm">In your water</span>
+              <span class="px-5 py-2 rounded-full bg-white border border-forest-900/15 text-sm font-semibold shadow-sm">In your food</span>
+              <span class="px-5 py-2 rounded-full bg-white border border-forest-900/15 text-sm font-semibold shadow-sm">In the air you breathe</span>
+            </div>
+          </div>
+          <div class="p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7">
+              <p class="text-lg text-white/90 font-light leading-relaxed">
+                Over time, environmental exposures may <em class="italic text-limecore-400">increase oxidative stress</em> and place additional demands on your body’s natural detoxification and recovery systems. That’s where <strong class="font-semibold text-white">Core Immunity Center</strong> can help.
+              </p>
+            </div>
+            <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-3">
+              <a href="#core-mart" onclick="navigateTo('core-mart')" class="px-6 py-3.5 rounded-full bg-limecore-500 text-forest-950 text-center text-sm font-bold hover:bg-limecore-400 transition-colors">
+                Order Hydrogen Tablets &amp; Binders →
+              </a>
+              <a href="#triage" onclick="navigateTo('triage')" class="px-6 py-3.5 rounded-full border border-white/30 text-white text-center text-sm font-medium hover:bg-white/10 transition-colors">
+                Evaluate Your Oxidative Load
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: IV THERAPY (#iv-therapy)                                      -->
+    <!-- ===================================================================== -->
+    <div id="page-iv-therapy" class="page-view">
+      <section class="bg-forest-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-limecore-400">Physician &amp; Nurse Administered</span>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium leading-tight">
+              Intravenous Micronutrient &amp; Cellular Recharge Therapy
+            </h1>
+            <p class="text-white/85 text-base sm:text-lg font-light leading-relaxed max-w-2xl">
+              Bypass gastrointestinal absorption limits with sterile, medical-grade nutrient formulations delivered directly into circulation—at your private residence, executive office, or clinic suite.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=1000&q=85" alt="Clinical IV micronutrient infusion bags" class="w-full h-72 object-cover rounded-3xl border border-limecore-400/30 shadow-xl">
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Drip 1 -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/90 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Immunity &amp; Vitality</span>
+                <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=800&q=80" alt="Myers Cocktail IV Drip" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Myers’ Cocktail &amp; Immunity Boost</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-4">
+                  Our foundational blend of methylated B-complex vitamins, ascorbic acid, magnesium sulfate, and essential trace minerals to restore cellular energy and immune resilience.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookServiceWhatsApp('IV Therapy: Myers Cocktail & Immunity Boost')" class="w-full py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Book Clinical Consultation →
+              </button>
+            </div>
+          </div>
+
+          <!-- Drip 2 -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/90 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Master Antioxidant</span>
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Glutathione Cellular Detox Drip" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Glutathione &amp; Cellular Detox</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-4">
+                  High-bioavailability reduced Glutathione push/infusion designed to neutralize free radicals, support liver Phase II detoxification, and brighten skin clarity.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookServiceWhatsApp('IV Therapy: Glutathione & Cellular Detox')" class="w-full py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Book Clinical Consultation →
+              </button>
+            </div>
+          </div>
+
+          <!-- Drip 3 -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/90 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Mitochondrial Longevity</span>
+                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80" alt="NAD+ Executive Recharge Drip" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">NAD+ &amp; Executive Recharge</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-4">
+                  Coenzyme NAD+ infusion tailored for cognitive sharpness, DNA repair pathways, neurological clarity, and recovery from sustained executive demand.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookServiceWhatsApp('IV Therapy: NAD+ & Executive Recharge')" class="w-full py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Book Clinical Consultation →
+              </button>
+            </div>
+          </div>
+
+          <!-- Drip 4 -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/90 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Antioxidant Shield</span>
+                <img src="https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=800&q=80" alt="High-Dose Vitamin C Infusion" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">High-Dose Vitamin C &amp; Hydration</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-4">
+                  Balanced isotonic electrolyte hydration paired with clinical-grade Vitamin C to combat oxidative stress, jet lag, and immune fatigue.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookServiceWhatsApp('IV Therapy: High-Dose Vitamin C & Hydration')" class="w-full py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Book Clinical Consultation →
+              </button>
+            </div>
+          </div>
+
+          <!-- Drip 5 -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/90 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Hematologic &amp; Energy</span>
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Iron and B12 Recovery Drip" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Iron &amp; Methyl-B12 Replenishment</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-4">
+                  Clinically screened hematologic and neurological support protocol for clients with documented iron depletion or B12 deficiency fatigue.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="bookServiceWhatsApp('IV Therapy: Iron & Methyl-B12 Replenishment')" class="w-full py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Book Clinical Consultation →
+              </button>
+            </div>
+          </div>
+
+          <!-- Clinical Safety Card -->
+          <div class="bg-forest-100 rounded-3xl p-7 border border-forest-900/10 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-900 text-limecore-400 text-[10px] font-bold tracking-wider uppercase mb-4">Medical Governance</span>
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-3">Physician &amp; Nurse Clinical Standards</h3>
+              <ul class="space-y-2.5 text-sm text-forest-900/85">
+                <li>✓ Mandatory pre-infusion vital signs &amp; triage screening</li>
+                <li>✓ Single-use sterile cannulation &amp; medical-grade compounding</li>
+                <li>✓ Discreet home, hotel, or corporate office concierge visits</li>
+                <li>✓ Post-infusion clinical follow-up</li>
+              </ul>
+            </div>
+            <div class="pt-6">
+              <a href="#triage" onclick="navigateTo('triage')" class="w-full inline-flex items-center justify-center py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-bold hover:bg-forest-900 hover:text-white transition-colors">
+                Complete Triage First →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: THE WELLNESS ROOM (#wellness-room)                            -->
+    <!-- ===================================================================== -->
+    <div id="page-wellness-room" class="page-view">
+      <section class="bg-forest-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-limecore-400">Non-Invasive Cellular Recovery Sanctuary</span>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium leading-tight">
+              The Wellness Room — Light, Heat, Oxygen &amp; Deep Recovery
+            </h1>
+            <p class="text-white/85 text-base sm:text-lg font-light leading-relaxed max-w-2xl">
+              Step into a dedicated restorative environment engineered around Red Light &amp; Near-Infrared Photobiomodulation, full-spectrum Infrared Sauna, Pneumatic Compression, and Hyperbaric Oxygen Therapy.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="bookServiceWhatsApp('The Wellness Room — Private Recovery Session Booking')" class="px-6 py-3.5 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+                Book a Wellness Room Session →
+              </button>
+              <a href="#turnkey-suites" class="px-6 py-3.5 rounded-full border border-white/30 text-white text-xs font-medium hover:bg-white/10 transition-colors">
+                View Private Home Suites (₦35M &amp; ₦60M)
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85" alt="The Wellness Room luxury recovery environment" class="w-full h-80 object-cover rounded-3xl border border-limecore-400/30 shadow-2xl">
+          </div>
+        </div>
+      </section>
+
+      <!-- Modalities & Clinical Benefits -->
+      <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-forest-700">Modalities &amp; Cellular Mechanisms</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-forest-900 mt-2">
+            Evidence-Aligned Recovery Technologies
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Modality 1: Red Light & NIR -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-sm">
+            <div class="h-60 bg-red-950 relative overflow-hidden">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 text-limecore-400 text-[11px] font-bold tracking-wider uppercase">660nm Red + 850nm Near-Infrared</span>
+              <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85" alt="Red Light Photobiomodulation Therapy Panel" class="w-full h-full object-cover">
+            </div>
+            <div class="p-7 space-y-3">
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900">Red Light &amp; Near-Infrared Photobiomodulation</h3>
+              <p class="text-sm text-forest-800/80 leading-relaxed">
+                Targeted wavelengths penetrate skin and deep musculoskeletal tissue to stimulate mitochondrial cytochrome c oxidase, boosting cellular ATP production while calming systemic inflammation.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-medium text-forest-900">
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Mitochondrial ATP boost</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Collagen &amp; skin repair</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Joint &amp; muscle recovery</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Circadian sleep alignment</div>
+              </div>
+              <div class="pt-3">
+                <button type="button" onclick="bookServiceWhatsApp('The Wellness Room: Red Light & Near-Infrared Session')" class="text-xs font-bold text-forest-900 underline hover:text-forest-700">
+                  Book 20–30 Min Photobiomodulation Session →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modality 2: Infrared Sauna -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-sm">
+            <div class="h-60 bg-forest-950 relative overflow-hidden">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 text-limecore-400 text-[11px] font-bold tracking-wider uppercase">Full-Spectrum Thermal Detox</span>
+              <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=900&q=85" alt="Infrared Sauna Cabin" class="w-full h-full object-cover">
+            </div>
+            <div class="p-7 space-y-3">
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900">Full-Spectrum Infrared Sauna</h3>
+              <p class="text-sm text-forest-800/80 leading-relaxed">
+                Gentle radiant infrared warmth raises core body temperature comfortably to promote deep diaphoretic detoxification, vasodilation, cardiovascular conditioning, and parasympathetic calm.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-medium text-forest-900">
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Heavy metal &amp; sweat detox</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Microcirculation &amp; heart health</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Deep cortisol reduction</div>
+                <div class="bg-forest-50 p-2.5 rounded-xl">• Heat-shock protein activation</div>
+              </div>
+              <div class="pt-3">
+                <button type="button" onclick="bookServiceWhatsApp('The Wellness Room: Infrared Sauna Session')" class="text-xs font-bold text-forest-900 underline hover:text-forest-700">
+                  Book 30–45 Min Infrared Sauna Session →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modality 3: Air Compression & Lymphatic Drainage -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-sm">
+            <div class="h-60 bg-forest-950 relative overflow-hidden">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 text-limecore-400 text-[11px] font-bold tracking-wider uppercase">Pneumatic Lymphatic Recovery</span>
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85" alt="Air Compression Recovery Suit" class="w-full h-full object-cover">
+            </div>
+            <div class="p-7 space-y-3">
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900">Air Compression &amp; Lymphatic Therapy</h3>
+              <p class="text-sm text-forest-800/80 leading-relaxed">
+                Sequential dynamic pneumatic compression flushes metabolic waste, reduces lower-limb fluid retention after flights or prolonged standing, and accelerates athletic recovery.
+              </p>
+              <div class="pt-2">
+                <button type="button" onclick="bookServiceWhatsApp('The Wellness Room: Air Compression & Lymphatic Session')" class="text-xs font-bold text-forest-900 underline hover:text-forest-700">
+                  Book Pneumatic Compression Session →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modality 4: Massage, Spa & Vibration Plate -->
+          <div class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-sm">
+            <div class="h-60 bg-forest-950 relative overflow-hidden">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 text-limecore-400 text-[11px] font-bold tracking-wider uppercase">Myofascial &amp; Neuromuscular</span>
+              <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=85" alt="Spa and Myofascial Recovery Suite" class="w-full h-full object-cover">
+            </div>
+            <div class="p-7 space-y-3">
+              <h3 class="font-editorial text-2xl font-semibold text-forest-900">Therapeutic Bodywork &amp; Vibration Plate</h3>
+              <p class="text-sm text-forest-800/80 leading-relaxed">
+                Targeted myofascial release paired with whole-body vibration stimulation to mobilize lymphatic flow, release deep muscular tension, and restore neuromuscular balance.
+              </p>
+              <div class="pt-2">
+                <button type="button" onclick="bookServiceWhatsApp('The Wellness Room: Therapeutic Bodywork & Vibration Session')" class="text-xs font-bold text-forest-900 underline hover:text-forest-700">
+                  Book Restorative Bodywork Session →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turnkey Private Home Suites (₦35M & ₦60M) -->
+        <div id="turnkey-suites" class="mt-20 pt-14 border-t border-forest-900/10">
+          <div class="max-w-3xl mx-auto text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-forest-700">Turnkey Private Installations</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-forest-900 mt-2">
+              Install The Wellness Room in Your Private Residence
+            </h2>
+            <p class="text-sm sm:text-base text-forest-800/75 mt-2">
+              Complete architectural space planning, equipment supply, delivery, and technical commissioning by Core Immunity Center.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-forest-900/10 flex flex-col justify-between shadow-sm">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider mb-4">Turnkey Suite 01</span>
+                <h3 class="font-editorial text-3xl font-semibold text-forest-900">Signature Recovery Suite</h3>
+                <div class="text-3xl sm:text-4xl font-bold text-forest-900 my-3">₦35,000,000</div>
+                <p class="text-sm text-forest-700 mb-6">Complete residential recovery room supply and installation.</p>
+                <ul class="space-y-3 text-sm text-forest-900 border-t border-forest-900/10 pt-5 mb-8">
+                  <li>✓ Full-Spectrum Infrared Sauna</li>
+                  <li>✓ Air Compression Recovery Suit</li>
+                  <li>✓ Dedicated Massage &amp; Spa Space with Treatment Table</li>
+                  <li>✓ Red Light &amp; Near-Infrared Therapy System</li>
+                  <li>✓ Whole-Body Vibration Plate</li>
+                </ul>
+              </div>
+              <button type="button" onclick="bookServiceWhatsApp('The Wellness Room Private Installation: Signature Recovery Suite (₦35,000,000)')" class="w-full py-4 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+                Request ₦35M Suite Consultation →
+              </button>
+            </div>
+
+            <div class="bg-forest-900 text-white rounded-3xl p-8 border border-limecore-500/40 flex flex-col justify-between shadow-xl">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-limecore-500/20 text-limecore-400 text-xs font-bold uppercase tracking-wider mb-4">Flagship Longevity Suite</span>
+                <h3 class="font-editorial text-3xl font-semibold text-white">Executive HBOT &amp; Recovery Suite</h3>
+                <div class="text-3xl sm:text-4xl font-bold text-limecore-400 my-3">₦60,000,000</div>
+                <p class="text-sm text-white/80 mb-6">Our comprehensive private hyperbaric and longevity installation.</p>
+                <ul class="space-y-3 text-sm text-white/95 border-t border-white/15 pt-5 mb-8">
+                  <li>✓ Hyperbaric Oxygen Therapy (HBOT) Chamber</li>
+                  <li>✓ Full-Spectrum Infrared Sauna</li>
+                  <li>✓ Air Compression Recovery Suit</li>
+                  <li>✓ Dedicated Massage &amp; Spa Space with Treatment Table</li>
+                  <li>✓ Red Light Therapy Panel &amp; Vibration Plate</li>
+                  <li>✓ Priority Custom Space Design &amp; Commissioning</li>
+                </ul>
+              </div>
+              <button type="button" onclick="bookServiceWhatsApp('The Wellness Room Private Installation: Executive HBOT Suite (₦60,000,000)')" class="w-full py-4 rounded-full bg-limecore-500 text-forest-950 text-sm font-bold hover:bg-limecore-400 transition-colors">
+                Request ₦60M Executive Suite Consultation →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: CONFIDENTIAL DIAGNOSTIC TRIAGE (#triage)                      -->
+    <!-- ===================================================================== -->
+    <div id="page-triage" class="page-view">
+      <section class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3 no-print">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-forest-700">Physician &amp; Nurse Functional Intake</span>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-medium text-forest-900">
+            Confidential Diagnostic Triage
+          </h1>
+          <p class="text-sm sm:text-base text-forest-800/80">
+            Express yourself freely without entering your full name. Complete our 25-point clinical functional evaluation and download your formatted PDF summary for our doctors and nurses.
+          </p>
+        </div>
+
+        <!-- Prominent Patient Confidentiality & Privacy Banner -->
+        <div class="bg-forest-900 text-white rounded-2xl p-6 mb-8 border border-limecore-500/40 shadow-md flex items-start gap-4 no-print">
+          <div class="w-10 h-10 rounded-full bg-limecore-500/20 text-limecore-400 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-limecore-400">Your Confidentiality Matters to Us</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-1 leading-relaxed">
+              No full name is required. You are assigned an anonymous Case Reference ID (e.g., <code class="text-limecore-400">CIC-ANON-XXXX</code>). Your responses are strictly confidential, processed locally in your browser, and shared only if you choose to download your clinical summary or send it directly to our medical team.
+            </p>
+          </div>
+        </div>
+
+        <div id="triageReportCard" class="bg-white rounded-3xl p-6 sm:p-10 border border-forest-900/10 shadow-lg">
+          <!-- STEP 1: ANONYMOUS CLINICAL CONTEXT INTAKE (No Full Name Field) -->
+          <div id="triageStep1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-forest-900/10 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-forest-700">Step 1 of 2 · Anonymous Clinical Profile</span>
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mt-1">Clinical Context &amp; Health Priorities</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-900 text-xs font-mono font-bold" id="previewCaseId">ID: CIC-ANON-0000</span>
+            </div>
+
+            <form id="anonymousIntakeForm" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="anonAge" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Age *</label>
+                  <input id="anonAge" type="number" min="16" max="110" required placeholder="e.g. 36" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-forest-900/15 text-sm focus:outline-none focus:border-forest-900">
+                </div>
+                <div>
+                  <label for="anonSex" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Biological Sex *</label>
+                  <select id="anonSex" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-forest-900/15 text-sm focus:outline-none focus:border-forest-900">
+                    <option value="">Select</option>
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="anonGoal" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Primary Health &amp; Vitality Goal *</label>
+                <select id="anonGoal" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-forest-900/15 text-sm focus:outline-none focus:border-forest-900">
+                  <option value="">Select your primary objective</option>
+                  <option>Cellular Energy, Fatigue &amp; Burnout Recovery</option>
+                  <option>Immune Resilience &amp; Inflammation Control</option>
+                  <option>Oxidative Stress, Microplastics &amp; Detoxification</option>
+                  <option>Sleep Quality, Stress &amp; Nervous System Balance</option>
+                  <option>Hematologic / Micronutrient Replenishment (Iron, B12, D3)</option>
+                  <option>Executive Longevity &amp; Preventive Optimization</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="anonMeds" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Current Medications, Supplements or Allergies (Confidential)</label>
+                <input id="anonMeds" type="text" placeholder="List any prescriptions, allergies, pregnancy/nursing status, or type 'None'" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-forest-900/15 text-sm focus:outline-none focus:border-forest-900">
+              </div>
+
+              <div>
+                <label for="anonLabs" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Recent Lab Markers or Clinical Concerns (Optional)</label>
+                <textarea id="anonLabs" rows="2" placeholder="Share any symptoms, recent blood work (e.g. low ferritin, low Vitamin D), or concerns freely..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-forest-900/15 text-sm focus:outline-none focus:border-forest-900"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-all shadow-md">
+                  Begin 25-Question Diagnostic Triage →
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: 25 DIAGNOSTIC QUESTIONS -->
+          <div id="triageStep2" class="hidden">
+            <div class="flex items-center justify-between text-xs font-bold text-forest-900 mb-2">
+              <span id="triageStepLabel">Question 1 of 25</span>
+              <span id="triagePercent">4%</span>
+            </div>
+            <div class="w-full h-2 bg-forest-100 rounded-full overflow-hidden">
+              <div id="triageBar" class="h-full bg-limecore-500 transition-all duration-300" style="width: 4%"></div>
+            </div>
+
+            <div class="mt-6">
+              <span id="triageDomain" class="text-xs font-bold uppercase tracking-[0.2em] text-forest-700"></span>
+              <h3 id="triageQuestion" class="font-editorial text-2xl sm:text-3xl font-medium text-forest-900 mt-2 mb-6 leading-snug"></h3>
+              <div id="triageOptions" class="space-y-3"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-forest-900/10">
+              <button id="triageBackBtn" type="button" class="px-6 py-3 rounded-full border border-forest-900/25 text-forest-900 text-xs font-semibold hover:bg-forest-100 disabled:opacity-40">
+                ← Previous
+              </button>
+              <button id="triageNextBtn" type="button" disabled class="px-7 py-3 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 disabled:opacity-40">
+                Next Question →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: DOWNLOADABLE CONFIDENTIAL CLINICAL REPORT -->
+          <div id="triageStep3" class="hidden">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b-2 border-forest-900 mb-6">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold uppercase tracking-wider mb-2">
+                  Core Immunity Center · Confidential Clinical Triage Summary
+                </span>
+                <h3 class="font-editorial text-3xl font-semibold text-forest-900">Functional Wellness &amp; Physician Review Report</h3>
+                <p id="triageReportDate" class="text-xs text-forest-700 mt-1"></p>
+              </div>
+              <div class="no-print">
+                <button type="button" onclick="window.print()" class="px-5 py-3 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors shadow-sm">
+                  Download Consultant Report (PDF)
+                </button>
+              </div>
+            </div>
+
+            <!-- Anonymous Patient Metadata Grid -->
+            <div id="triagePatientMeta" class="grid sm:grid-cols-3 gap-4 bg-ivory-50 p-5 rounded-2xl border border-forest-900/10 mb-6 text-xs"></div>
+
+            <!-- Overall Score Banner -->
+            <div class="print-dark bg-forest-900 text-white rounded-2xl p-6 sm:p-8 mb-8 flex flex-wrap items-center justify-between gap-6">
+              <div>
+                <span class="block text-[11px] uppercase tracking-[0.2em] text-white/75">Functional Wellness Index</span>
+                <div id="triageTotalScore" class="text-4xl sm:text-5xl font-bold text-limecore-400 mt-1">0/50</div>
+              </div>
+              <div class="max-w-lg">
+                <span id="triagePriorityBadge" class="inline-block px-3.5 py-1 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold uppercase tracking-wider">
+                  Clinical Priority
+                </span>
+                <p id="triageScoreSummary" class="text-sm text-white/90 mt-2.5 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- 5 Functional Domains -->
+            <h4 class="font-editorial text-2xl font-semibold text-forest-900 mb-4">Functional Domain Breakdown &amp; Priority Flags</h4>
+            <div id="triageDomainCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+            <!-- Suggested Clinical Protocols -->
+            <div class="bg-ivory-50 rounded-2xl p-6 border border-forest-900/10 mb-6">
+              <h4 class="font-bold text-sm uppercase tracking-wider text-forest-900 mb-2">Suggested Protocols for Doctor &amp; Nurse Evaluation</h4>
+              <p class="text-xs text-forest-700 mb-3">Present this anonymous Case ID report during your consultation for targeted clinical review:</p>
+              <ul id="triageProtocols" class="space-y-2 text-sm text-forest-900 list-disc pl-5"></ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3 pt-4 no-print">
+              <button type="button" onclick="window.print()" class="px-6 py-3.5 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                Download / Print PDF Report
+              </button>
+              <button type="button" id="triageSaveHtmlBtn" class="px-6 py-3.5 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-100 transition-colors">
+                Save Offline File (.html)
+              </button>
+              <a id="triageWhatsappBtn" href="https://wa.me/2347012727807" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+                Send Anonymous Report to Doctor / Nurse →
+              </a>
+              <button type="button" id="triageResetBtn" class="px-5 py-3.5 rounded-full text-xs font-medium text-forest-700 hover:text-forest-950">
+                Start New Anonymous Triage
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: CORE MART SUPPLEMENTS (#core-mart)                            -->
+    <!-- ===================================================================== -->
+    <div id="page-core-mart" class="page-view">
+      <section class="bg-forest-900 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-limecore-400">CORE MART · Original Clinical Dispensary</span>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium">Verified Supplements, Dispensed with Clinical Guidance</h1>
+            <p class="text-white/85 text-sm sm:text-base font-light">
+              Every formulation in Core Mart is 100% authentic and paired with dosage &amp; interaction guidance from our clinical team.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="martFilterBtns">
+            <button type="button" data-filter="all" class="mart-filter px-4 py-2 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold">All Products (9)</button>
+            <button type="button" data-filter="detox" class="mart-filter px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20">Molecular &amp; Detox</button>
+            <button type="button" data-filter="vitamins" class="mart-filter px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20">Vitamins &amp; Minerals</button>
+            <button type="button" data-filter="cellular" class="mart-filter px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20">Omega-3 &amp; Cellular</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="martProductsGrid">
+
+          <!-- 1. Molecular Hydrogen Tablets (H2) — Featured In Stock -->
+          <div data-cat="detox" class="mart-item bg-white rounded-3xl overflow-hidden border-2 border-limecore-500 flex flex-col justify-between shadow-md">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-limecore-500 text-forest-950 text-[10px] font-bold tracking-wider uppercase">In Stock · Available Now</span>
+                <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=85" alt="Molecular Hydrogen Tablets dissolving in water" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Molecular Hydrogen Tablets (H2)</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Selective cellular antioxidant that dissolves in water to neutralize harmful hydroxyl radicals, counter microplastic-induced oxidative stress, and accelerate recovery.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Drop 1 tablet in 350ml room-temperature water; drink immediately once dissolved (1–2x daily).
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Molecular Hydrogen Tablets (H2 Cellular Antioxidant) — In Stock')" class="w-full py-3.5 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+                Order Hydrogen Tablets →
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Vitamin D3 + K2 (MK-7) — Fixed Reliable Image -->
+          <div data-cat="vitamins" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-amber-50">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">Core Mart · Original</span>
+                <img src="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?auto=format&fit=crop&w=900&q=85" alt="Golden Vitamin D3 + K2 Softgel Capsules" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Vitamin D3 + K2 (MK-7)</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Synergistic cholecalciferol and bio-active K2 (MK-7) supporting innate immune modulation, calcium bone matrix deposition, arterial elasticity, and mood balance.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Take 1 softgel daily with a fat-containing meal or as guided by your blood 25(OH)D level.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Vitamin D3 + K2 (MK-7)')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Gentle Chelated Iron (Bisglycinate) -->
+          <div data-cat="vitamins" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">Hematologic Support</span>
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=85" alt="Gentle Chelated Iron Bisglycinate" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Gentle Chelated Iron (Bisglycinate)</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Non-constipating, high-bioavailability iron chelate designed to restore healthy ferritin and hemoglobin levels, oxygen transport, and stamina.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Best absorbed alongside Vitamin C away from coffee/tea; confirm ferritin levels with our team.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Gentle Chelated Iron (Bisglycinate)')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Methylated Vitamin B12 (Methylcobalamin) -->
+          <div data-cat="vitamins" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">Neuro &amp; Energy</span>
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=85" alt="Methylated Vitamin B12" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Methylated Vitamin B12</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Bio-active methylcobalamin supporting myelin sheath nerve protection, red blood cell maturation, methylation pathways, and crisp mental focus.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Take 1 lozenge or capsule in the morning for sustained neurological energy.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Methylated Vitamin B12 (Methylcobalamin)')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Niacin (Vitamin B3 — Cellular NAD+ Precursor) -->
+          <div data-cat="cellular" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">NAD+ &amp; Circulation</span>
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=900&q=85" alt="Niacin Vitamin B3 Tablets" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Niacin (Vitamin B3 Complex)</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Essential cellular NAD+ precursor supporting peripheral microcirculation, healthy lipid metabolism, mitochondrial energy, and skin barrier integrity.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Available in Flush &amp; Flush-Free (Inositol Hexanicotinate) forms; consult our team for dosing.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Niacin (Vitamin B3 Cellular Precursor)')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. Broad-Spectrum Toxin & Microplastic Binders -->
+          <div data-cat="detox" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-limecore-400 text-[10px] font-bold tracking-wider uppercase">Detox &amp; Gut Clearance</span>
+                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=900&q=85" alt="Activated Charcoal and Zeolite Toxin Binders" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Broad-Spectrum Toxin Binders</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Activated coconut charcoal, purified bentonite clay, and clinoptilolite zeolite formulated to bind environmental toxins, mycotoxins, and microplastic residues in the GI tract.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Important — take at least 2 hours apart from medications, meals, and other supplements.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Broad-Spectrum Toxin & Microplastic Binders')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 7. Ultra-Pure Omega-3 (High-EPA/DHA) -->
+          <div data-cat="cellular" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">Cardio &amp; Brain</span>
+                <img src="https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=900&q=85" alt="Ultra-Pure Omega-3 Softgels" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Ultra-Pure Omega-3 (EPA/DHA)</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Molecularly distilled triglyceride-form marine omega-3s delivering concentrated EPA and DHA for cardiovascular protection, cognitive sharpness, and inflammation resolution.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Take 1–2 softgels daily with main meals for optimal lipid emulsification.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Ultra-Pure Omega-3 (High-EPA/DHA)')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 8. Magnesium Glycinate Complex -->
+          <div data-cat="vitamins" class="mart-item bg-white rounded-3xl overflow-hidden border border-forest-900/10 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900 text-white text-[10px] font-bold tracking-wider uppercase">Sleep &amp; Calm</span>
+                <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=900&q=85" alt="Magnesium Glycinate Complex" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-forest-900 mb-2">Magnesium Glycinate Complex</h3>
+                <p class="text-sm text-forest-800/75 leading-relaxed mb-3">
+                  Chelated magnesium bound to calming glycine to support deep restorative sleep architecture, muscle relaxation, blood pressure regulation, and 300+ enzymatic reactions.
+                </p>
+                <div class="bg-forest-50 text-forest-900 text-xs p-3 rounded-xl">
+                  <strong>Dosage Guidance:</strong> Take 1–2 capsules 45 minutes before bedtime.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('Magnesium Glycinate Complex')" class="w-full py-3 rounded-full border border-forest-900 text-forest-900 text-xs font-semibold hover:bg-forest-900 hover:text-white transition-colors">
+                Consult &amp; Order →
+              </button>
+            </div>
+          </div>
+
+          <!-- 9. CoQ10 & Custom Clinician Protocol -->
+          <div data-cat="cellular" class="mart-item bg-forest-900 text-white rounded-3xl overflow-hidden border border-limecore-500/30 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="h-52 relative overflow-hidden bg-forest-950">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-limecore-500 text-forest-950 text-[10px] font-bold tracking-wider uppercase">Tailored Regimen</span>
+                <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=900&q=85" alt="Custom Clinician Supplement Stack" class="w-full h-full object-cover opacity-90">
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-white mb-2">CoQ10 &amp; Custom Clinician Stack</h3>
+                <p class="text-sm text-white/80 leading-relaxed mb-3">
+                  Need CoQ10, Calcium, Zinc, or a personalized daily supplement protocol? Share your Confidential Triage ID with our doctors and nurses for a custom stack.
+                </p>
+                <div class="bg-white/10 text-limecore-400 text-xs p-3 rounded-xl">
+                  <strong>Includes:</strong> Medication interaction screening &amp; morning/evening dosing schedule.
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" onclick="orderSupplement('CoQ10 & Custom Clinician Supplement Stack')" class="w-full py-3.5 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+                Request Custom Stack →
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: SIGNATURE MEMBERSHIP (#membership)                            -->
+    <!-- ===================================================================== -->
+    <div id="page-membership" class="page-view">
+      <section class="bg-forest-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-limecore-400">Core Immunity Signature Membership</span>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium leading-tight">
+              Consistent Weekly Cellular Care &amp; Executive Privileges
+            </h1>
+            <p class="text-white/85 text-base font-light leading-relaxed">
+              True vitality is built through consistency. Our Signature Membership provides structured weekly IV infusions, priority physician and nurse reviews, longitudinal member care records, and preferred Wellness Room access.
+            </p>
+          </div>
+
+          <!-- Branded Green & Gold Digital Membership Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl p-7 sm:p-8 shadow-2xl border border-limecore-500/40 bg-gradient-to-br from-ivory-50 via-ivory-50 to-forest-900 relative overflow-hidden">
+              <div class="grid sm:grid-cols-12 gap-6 items-center">
+                <div class="sm:col-span-5 text-center sm:border-r sm:border-forest-900/15 sm:pr-4">
+                  <svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64" fill="none">
+                    <path d="M27 38C18 36 12 29 12 21C19 21 25 26 27 34" stroke="#2D5A3C" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M28 36C23 26 23 15 29 8C35 15 35 26 30 36" stroke="#2D5A3C" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M30 38C32 29 38 23 45 23C45 31 39 37 30 38Z" stroke="#2D5A3C" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M37 22C42 18 49 19 52 24C54 27 53 30 55 32C56 33 55 35 53 35C53 37 54 38 52 39C53 41 52 43 49 43C47 43 46 45 46 48" stroke="#2D5A3C" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="font-bold text-xl tracking-[0.22em] text-forest-900 mt-2">CORE</div>
+                  <div class="text-[9px] font-semibold tracking-[0.22em] text-forest-700">IMMUNITY CENTER</div>
+                  <div class="mt-3 pt-2 border-t border-forest-900/15 text-[9px] font-bold tracking-wider text-forest-700">
+                    BOOST · REPLENISH · THRIVE
+                  </div>
+                </div>
+
+                <div class="sm:col-span-7 bg-forest-900 text-white p-5 rounded-2xl border border-limecore-500/30">
+                  <div class="font-bold text-lg tracking-wide text-limecore-400 leading-tight">
+                    SIGNATURE<br><span class="text-white">MEMBERSHIP</span>
+                  </div>
+                  <div class="text-[10px] tracking-[0.2em] text-white/75 mt-2 pb-3 border-b border-white/15">
+                    SIMPLICITY IN WELLNESS
+                  </div>
+                  <div class="mt-3 flex items-center justify-between text-xs">
+                    <div>
+                      <span class="block text-[9px] uppercase tracking-wider text-limecore-400">Member Tier</span>
+                      <span class="font-semibold">Priority IV &amp; Recovery</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="block text-[9px] uppercase tracking-wider text-limecore-400">Status</span>
+                      <span class="font-mono">ACTIVE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Monthly Membership -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-forest-900/10 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider mb-4">Monthly Care Plan</span>
+              <h3 class="font-editorial text-3xl font-semibold text-forest-900">Core Monthly Membership</h3>
+              <div class="text-4xl font-bold text-forest-900 my-3">
+                ₦300,000 <span class="text-base font-normal text-forest-700">/ month</span>
+              </div>
+              <p class="text-sm text-forest-700 mb-6">4 clinically supervised IV sessions per month (1 session each week).</p>
+              <ul class="space-y-3 text-sm text-forest-900 border-t border-forest-900/10 pt-5 mb-8">
+                <li>✓ 4 weekly IV drip infusions monthly (1 per week)</li>
+                <li>✓ Access to any eligible IV formulation</li>
+                <li>✓ Home, office, or clinic scheduling flexibility</li>
+                <li>✓ Longitudinal session history &amp; renewal reminders</li>
+              </ul>
+            </div>
+            <button type="button" onclick="bookServiceWhatsApp('Core Monthly Membership Enrollment (₦300,000/month · 4 weekly IV sessions)')" class="w-full py-4 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+              Enrol in Monthly Plan →
+            </button>
+          </div>
+
+          <!-- Yearly Signature Membership -->
+          <div class="bg-forest-900 text-white rounded-3xl p-8 sm:p-10 border border-limecore-500/40 flex flex-col justify-between shadow-xl">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-limecore-500/20 text-limecore-400 text-xs font-bold uppercase tracking-wider mb-4">Signature Annual Tier</span>
+              <h3 class="font-editorial text-3xl font-semibold text-white">Core Yearly Membership</h3>
+              <div class="text-4xl font-bold text-limecore-400 my-3">
+                ₦1,200,000 <span class="text-base font-normal text-white/80">/ year</span>
+              </div>
+              <p class="text-sm text-white/80 mb-6">Full-year weekly IV care (48 sessions) with significant annual savings.</p>
+              <ul class="space-y-3 text-sm text-white/95 border-t border-white/15 pt-5 mb-8">
+                <li>✓ 48 weekly IV drip sessions across 12 months</li>
+                <li>✓ Full choice across all IV formulations</li>
+                <li>✓ Priority physician &amp; nurse consultations</li>
+                <li>✓ Preferred booking for The Wellness Room</li>
+                <li>✓ Dedicated annual care log &amp; renewal alerts</li>
+              </ul>
+            </div>
+            <button type="button" onclick="bookServiceWhatsApp('Core Yearly Signature Membership Enrollment (₦1,200,000/year · 48 weekly IV sessions)')" class="w-full py-4 rounded-full bg-limecore-500 text-forest-950 text-sm font-bold hover:bg-limecore-400 transition-colors">
+              Enrol in Yearly Signature Plan →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- CLEAN EDITORIAL MULTI-COLUMN FOOTER (Zero Physical Street Addresses) -->
+  <footer class="bg-forest-950 text-white border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+              <path d="M27 38C18 36 12 29 12 21C19 21 25 26 27 34" stroke="#97D700" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M28 36C23 26 23 15 29 8C35 15 35 26 30 36" stroke="#97D700" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M30 38C32 29 38 23 45 23C45 31 39 37 30 38Z" stroke="#97D700" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M37 22C42 18 49 19 52 24C54 27 53 30 55 32C56 33 55 35 53 35C53 37 54 38 52 39C53 41 52 43 49 43C47 43 46 45 46 48" stroke="#97D700" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span class="block font-bold tracking-[0.22em] text-base">CORE</span>
+              <span class="block text-[9px] tracking-[0.22em] text-limecore-400">IMMUNITY CENTER</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/75 leading-relaxed">
+            Simplicity in Wellness. Physician and nurse-led IV therapy, confidential functional triage, non-invasive recovery technologies, and original cellular supplements.
+          </p>
+        </div>
+
+        <!-- Destinations Column -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-limecore-400 mb-4">Clinical Destinations</h4>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li><a href="#home" onclick="navigateTo('home')" class="hover:text-limecore-400 transition-colors">Home</a></li>
+            <li><a href="#iv-therapy" onclick="navigateTo('iv-therapy')" class="hover:text-limecore-400 transition-colors">IV Micronutrient Therapy</a></li>
+            <li><a href="#wellness-room" onclick="navigateTo('wellness-room')" class="hover:text-limecore-400 transition-colors">The Wellness Room</a></li>
+            <li><a href="#triage" onclick="navigateTo('triage')" class="hover:text-limecore-400 transition-colors">Confidential Diagnostic Triage</a></li>
+            <li><a href="#core-mart" onclick="navigateTo('core-mart')" class="hover:text-limecore-400 transition-colors">Core Mart Dispensary</a></li>
+            <li><a href="#membership" onclick="navigateTo('membership')" class="hover:text-limecore-400 transition-colors">Signature Membership</a></li>
+          </ul>
+        </div>
+
+        <!-- Clinical Standards Column -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-limecore-400 mb-4">Patient Privacy &amp; Care</h4>
+          <ul class="space-y-2.5 text-xs text-white/75 leading-relaxed">
+            <li>• Anonymous Diagnostic Triage with local browser processing</li>
+            <li>• Physician &amp; Nurse supervised IV protocols</li>
+            <li>• Home, hotel &amp; corporate office concierge visits</li>
+            <li>• 100% original supplements with interaction guidance</li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact Column -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-limecore-400 mb-4">Clinical &amp; Concierge Desk</h4>
+          <p class="text-sm text-white/90">+234 701 272 7807</p>
+          <p class="text-sm text-white/80">coreimmunitycenter@gmail.com</p>
+          <p class="text-xs text-white/65">Mon – Sat: 9:00 AM – 6:00 PM · Sun: By Appointment</p>
+          <div class="pt-2 flex items-center gap-3">
+            <a href="https://wa.me/2347012727807" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-limecore-500 text-forest-950 text-xs font-bold hover:bg-limecore-400 transition-colors">
+              WhatsApp Clinical Desk
+            </a>
+            <a href="https://www.instagram.com/coreimmunitycenter/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition-colors">
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© 2026 Core Immunity Center. All rights reserved.</p>
+        <p>All clinical consultations, diagnostic reviews, and IV formulations are administered following medical assessment by qualified doctors and nurses.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// =========================================================================
+// HASH-BASED MULTI-PAGE ROUTER (Instant switching + smooth scroll-to-top)
+// =========================================================================
+const validRoutes = ['home', 'iv-therapy', 'wellness-room', 'triage', 'core-mart', 'membership'];
+
+function navigateTo(route) {
+  if (!validRoutes.includes(route)) route = 'home';
+
+  document.querySelectorAll('.page-view').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  const targetPage = document.getElementById('page-' + route);
+  if (targetPage) {
+    targetPage.classList.add('active');
+  }
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.dataset.route === route) {
+      link.classList.add('active-nav');
+    } else {
+      link.classList.remove('active-nav');
+    }
+  });
+
+  if (window.location.hash !== '#' + route) {
+    history.replaceState(null, '', '#' + route);
+  }
+
+  closeMobileMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('hashchange', () => {
+  const hashRoute = window.location.hash.replace('#', '');
+  if (validRoutes.includes(hashRoute)) {
+    navigateTo(hashRoute);
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  const initialHash = window.location.hash.replace('#', '');
+  navigateTo(validRoutes.includes(initialHash) ? initialHash : 'home');
+});
+
+// Mobile Slide-Out Drawer Controls
+const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+document.getElementById('mobileMenuOpenBtn').addEventListener('click', () => {
+  mobileMenuDrawer.classList.remove('hidden');
+});
+document.getElementById('mobileMenuCloseBtn').addEventListener('click', closeMobileMenu);
+document.getElementById('mobileMenuBackdrop').addEventListener('click', closeMobileMenu);
+
+function closeMobileMenu() {
+  mobileMenuDrawer.classList.add('hidden');
+}
+
+// =========================================================================
+// WHATSAPP BOOKING & CORE MART ORDER HANDLERS
+// =========================================================================
+function bookServiceWhatsApp(serviceTitle) {
+  const msg = `Hello Core Immunity Center! I would like to book a clinical consultation for:\n\n${serviceTitle}\n\nPlease share availability and next steps.`;
+  window.open('https://wa.me/2347012727807?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+function orderSupplement(productName) {
+  const msg = `Hello Core Immunity Center! I would like to consult and order from CORE MART:\n\nProduct: ${productName}\n\nPlease share availability, price, and clinical usage guidance.`;
+  window.open('https://wa.me/2347012727807?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+// Core Mart Category Filter Tabs
+document.querySelectorAll('.mart-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.mart-filter').forEach(b => {
+      b.classList.remove('bg-limecore-500', 'text-forest-950', 'font-bold');
+      b.classList.add('bg-white/10', 'text-white', 'font-medium');
+    });
+    btn.classList.remove('bg-white/10', 'text-white', 'font-medium');
+    btn.classList.add('bg-limecore-500', 'text-forest-950', 'font-bold');
+
+    document.querySelectorAll('.mart-item').forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// =========================================================================
+// CONFIDENTIAL DIAGNOSTIC TRIAGE (Anonymous Case ID · No Full Name)
+// =========================================================================
+function generateCaseId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let suffix = '';
+  for (let i = 0; i < 4; i++) {
+    suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return `CIC-ANON-${suffix}`;
+}
+
+let anonCaseId = generateCaseId();
+document.getElementById('previewCaseId').textContent = `ID: ${anonCaseId}`;
+
+const triageQuestions = [
+  // 1. Cellular Energy & Fatigue
+  {c:'Cellular Energy & Fatigue',q:'How frequently do you experience mid-day energy crashes or persistent fatigue?',o:[['Almost daily (Severe drain)',0],['2–4 times per week (Moderate)',1],['Rarely — energy stays steady',2]]},
+  {c:'Cellular Energy & Fatigue',q:'How refreshed do you feel within 30 minutes of waking up?',o:[['Unrefreshed / heavy fatigue',0],['Somewhat rested on some days',1],['Consistently refreshed and alert',2]]},
+  {c:'Cellular Energy & Fatigue',q:'How well do you sustain mental focus and cognitive clarity during demanding work?',o:[['Frequent brain fog or poor focus',0],['Occasional dips in concentration',1],['Sustained clarity throughout the day',2]]},
+  {c:'Cellular Energy & Fatigue',q:'How quickly does your body recover after physical exertion or travel?',o:[['Slow recovery / lingering soreness',0],['Takes 1–2 days to bounce back',1],['Rapid, resilient recovery',2]]},
+  {c:'Cellular Energy & Fatigue',q:'Do you rely on multiple caffeinated or sugary stimulants to get through your schedule?',o:[['Yes, heavily dependent daily',0],['Moderately (1–2 times daily)',1],['Minimal or no reliance',2]]},
+
+  // 2. Immune Resilience & Inflammation
+  {c:'Immune Resilience & Inflammation',q:'How often do you experience recurring colds, throat irritation, or slow-healing minor illnesses?',o:[['Frequently (4+ times a year)',0],['Occasionally (2–3 times a year)',1],['Rarely (0–1 time a year)',2]]},
+  {c:'Immune Resilience & Inflammation',q:'Do you experience unexplained joint stiffness, body aches, or general inflammatory discomfort?',o:[['Frequently / daily stiffness',0],['Occasionally after stress or poor sleep',1],['Rarely or never',2]]},
+  {c:'Immune Resilience & Inflammation',q:'How frequently do you experience digestive bloating, food sensitivities, or gut irregularity?',o:[['Most days of the week',0],['A few times a month',1],['Rarely — digestion is comfortable',2]]},
+  {c:'Immune Resilience & Inflammation',q:'Do you get regular sunlight exposure or know your Vitamin D3 status is optimal?',o:[['Minimal sun / known low or untested',0],['Occasional sun exposure',1],['Regular sunlight / optimal Vitamin D3',2]]},
+  {c:'Immune Resilience & Inflammation',q:'How would you rate your overall resilience during high-stress seasons?',o:[['I run down easily when stressed',0],['Moderate resilience',1],['Strong, dependable immune resilience',2]]},
+
+  // 3. Hydration & Micronutrient Status
+  {c:'Hydration & Micronutrient Status',q:'How consistent is your daily water and electrolyte intake?',o:[['Often dehydrated / <1.5L daily',0],['Inconsistent (1.5–2L most days)',1],['Consistent hydration (2.5L+ daily)',2]]},
+  {c:'Hydration & Micronutrient Status',q:'How often do you experience muscle cramps, eyelid twitches, or tension headaches?',o:[['Frequently (possible mineral deficit)',0],['Occasionally',1],['Rarely or never',2]]},
+  {c:'Hydration & Micronutrient Status',q:'How many servings of fresh, whole vegetables and antioxidant-rich foods do you eat daily?',o:[['0–1 servings per day',0],['2–3 servings per day',1],['4+ diverse servings daily',2]]},
+  {c:'Hydration & Micronutrient Status',q:'Do you experience dizziness upon standing, cold extremities, or shortness of breath on exertion (possible iron/B12 markers)?',o:[['Frequently',0],['Occasionally',1],['Rarely or never',2]]},
+  {c:'Hydration & Micronutrient Status',q:'Are you currently taking targeted, verified supplements (e.g. Magnesium, D3+K2, Omega-3)?',o:[['No supplementation at all',0],['Occasional / unguided supplements',1],['Consistent, targeted regimen',2]]},
+
+  // 4. Sleep & Recovery
+  {c:'Sleep & Recovery',q:'What is your average nightly sleep duration over the past month?',o:[['Less than 5.5 hours',0],['5.5 to 6.5 hours',1],['7 to 8.5 hours',2]]},
+  {c:'Sleep & Recovery',q:'How often is your sleep interrupted by difficulty falling asleep or waking at night?',o:[['Almost every night',0],['2–3 nights per week',1],['Rarely — deep uninterrupted sleep',2]]},
+  {c:'Sleep & Recovery',q:'How often do you experience high psychological stress or feel unable to switch off at night?',o:[['Almost daily',0],['Several times a week',1],['Rarely — I unwind effectively',2]]},
+  {c:'Sleep & Recovery',q:'Do you use screens (phones, laptops) right up until bedtime without a wind-down buffer?',o:[['Every night until sleep',0],['Most nights',1],['I stop screens 45+ mins before bed',2]]},
+  {c:'Sleep & Recovery',q:'How much dedicated weekly time do you reserve for active physical recovery (red light, sauna, compression, massage)?',o:[['None at all',0],['Occasionally when exhausted',1],['Scheduled weekly recovery ritual',2]]},
+
+  // 5. Oxidative Stress & Environmental Exposure
+  {c:'Oxidative Stress & Environmental Exposure',q:'How frequently do you drink from plastic bottles or reheat food in plastic containers?',o:[['Daily / multiple times a day',0],['Several times a week',1],['Rarely — I use glass or stainless steel',2]]},
+  {c:'Oxidative Stress & Environmental Exposure',q:'How high is your daily exposure to urban traffic exhaust, generator fumes, or indoor air pollutants?',o:[['High daily exposure',0],['Moderate exposure',1],['Low exposure / air filtration used',2]]},
+  {c:'Oxidative Stress & Environmental Exposure',q:'Do you notice signs of premature skin dullness, slow tissue repair, or environmental sensitivity?',o:[['Noticeable and ongoing',0],['Mild or seasonal',1],['Minimal — skin and tissue recover well',2]]},
+  {c:'Oxidative Stress & Environmental Exposure',q:'How frequent is your intake of processed oils, refined sugar, alcohol, or nicotine?',o:[['Daily or frequent',0],['Moderate / social occasions',1],['Minimal or none',2]]},
+  {c:'Oxidative Stress & Environmental Exposure',q:'Do you actively use cellular antioxidants or binders (such as Molecular Hydrogen H2, Glutathione, or Toxin Binders)?',o:[['Never',0],['Occasionally',1],['Regularly as part of my routine',2]]}
+];
+
+const clinicalDomainProtocols = {
+  'Cellular Energy & Fatigue': 'Physician/Nurse review for NAD+ Executive Recharge IV or Myers’ Cocktail + Methylated Vitamin B12, Niacin (B3), and CoQ10.',
+  'Immune Resilience & Inflammation': 'Physician/Nurse review for Immunity Boost IV + Vitamin D3 + K2 (MK-7) and Ultra-Pure Omega-3 (EPA/DHA).',
+  'Hydration & Micronutrient Status': 'Physician/Nurse review for Electrolyte Hydration IV, Ferritin/Iron profile (Chelated Iron Bisglycinate), and Magnesium Glycinate.',
+  'Sleep & Recovery': 'Evaluate evening Magnesium Glycinate protocol + The Wellness Room (Red Light Photobiomodulation, Infrared Sauna & Air Compression).',
+  'Oxidative Stress & Environmental Exposure': 'Evaluate Glutathione & High-Dose Vitamin C IV + daily Molecular Hydrogen (H2) Tablets & Broad-Spectrum Toxin Binders.'
+};
+
+const triageDomains = [...new Set(triageQuestions.map(q => q.c))];
+let anonPatientContext = {};
+let triageAnswers = Array(triageQuestions.length).fill(null);
+let triageIdx = 0;
+
+document.getElementById('anonymousIntakeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  anonPatientContext = {
+    caseId: anonCaseId,
+    age: document.getElementById('anonAge').value.trim(),
+    sex: document.getElementById('anonSex').value,
+    goal: document.getElementById('anonGoal').value,
+    meds: document.getElementById('anonMeds').value.trim() || 'None reported',
+    labs: document.getElementById('anonLabs').value.trim() || 'None shared'
+  };
+  document.getElementById('triageStep1').classList.add('hidden');
+  document.getElementById('triageStep2').classList.remove('hidden');
+  renderTriageQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function renderTriageQuestion() {
+  const item = triageQuestions[triageIdx];
+  const pct = Math.round(((triageIdx + 1) / triageQuestions.length) * 100);
+  document.getElementById('triageStepLabel').textContent = `Question ${triageIdx + 1} of ${triageQuestions.length} · ${anonCaseId}`;
+  document.getElementById('triagePercent').textContent = pct + '%';
+  document.getElementById('triageBar').style.width = pct + '%';
+  document.getElementById('triageDomain').textContent = item.c;
+  document.getElementById('triageQuestion').textContent = item.q;
+
+  const optContainer = document.getElementById('triageOptions');
+  optContainer.replaceChildren();
+
+  item.o.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'flex items-center gap-3 p-4 rounded-2xl border border-forest-900/15 bg-ivory-50 hover:bg-white hover:border-forest-900 cursor-pointer transition-all text-sm font-medium text-forest-950';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'triageOpt';
+    radio.value = i;
+    radio.checked = triageAnswers[triageIdx] === opt[1];
+    radio.className = 'w-4 h-4 accent-forest-900';
+    radio.addEventListener('change', () => {
+      triageAnswers[triageIdx] = opt[1];
+      document.getElementById('triageNextBtn').disabled = false;
+    });
+    const span = document.createElement('span');
+    span.textContent = opt[0];
+    label.append(radio, span);
+    optContainer.appendChild(label);
+  });
+
+  document.getElementById('triageBackBtn').disabled = triageIdx === 0;
+  document.getElementById('triageNextBtn').textContent = triageIdx === triageQuestions.length - 1 ? 'Generate Confidential Report →' : 'Next Question →';
+  document.getElementById('triageNextBtn').disabled = triageAnswers[triageIdx] === null;
+}
+
+document.getElementById('triageNextBtn').addEventListener('click', () => {
+  if (triageAnswers[triageIdx] === null) return;
+  if (triageIdx < triageQuestions.length - 1) {
+    triageIdx++;
+    renderTriageQuestion();
+  } else {
+    renderTriageReport();
+  }
+});
+
+document.getElementById('triageBackBtn').addEventListener('click', () => {
+  if (triageIdx > 0) {
+    triageIdx--;
+    renderTriageQuestion();
+  }
+});
+
+function renderTriageReport() {
+  document.getElementById('triageStep2').classList.add('hidden');
+  document.getElementById('triageStep3').classList.remove('hidden');
+
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('triageReportDate').textContent = `Anonymous Case Reference: ${anonPatientContext.caseId} · Date: ${today}`;
+
+  const metaEl = document.getElementById('triagePatientMeta');
+  metaEl.replaceChildren();
+  const metaPairs = [
+    ['Anonymous Case ID', anonPatientContext.caseId],
+    ['Age / Biological Sex', `${anonPatientContext.age} yrs · ${anonPatientContext.sex}`],
+    ['Primary Health Goal', anonPatientContext.goal],
+    ['Medications / Allergies', anonPatientContext.meds],
+    ['Labs / Clinical Notes', anonPatientContext.labs],
+    ['Privacy Status', 'Confidential (Name Omitted)']
+  ];
+  metaPairs.forEach(([label, val]) => {
+    const box = document.createElement('div');
+    box.innerHTML = `<span class="block text-[10px] font-bold uppercase tracking-wider text-forest-700">${label}</span><span class="font-medium text-forest-950">${val}</span>`;
+    metaEl.appendChild(box);
+  });
+
+  const total = triageAnswers.reduce((a, b) => a + b, 0);
+  document.getElementById('triageTotalScore').textContent = `${total}/50`;
+
+  let priorityLabel, summaryText;
+  if (total <= 20) {
+    priorityLabel = 'High Clinical Priority';
+    summaryText = 'Notable functional depletion across key cellular and recovery domains. Prompt consultation with a Core Immunity Center physician or nurse is recommended.';
+  } else if (total <= 36) {
+    priorityLabel = 'Moderate Clinical Priority';
+    summaryText = 'Targeted micronutrient, oxidative stress, or recovery deficits identified. Structured IV support and Core Mart supplementation recommended for clinical review.';
+  } else {
+    priorityLabel = 'Preventive & Longevity Optimization';
+    summaryText = 'Strong baseline functional markers. Focus on cellular longevity, oxidative protection, and consistent recovery routines.';
+  }
+  document.getElementById('triagePriorityBadge').textContent = priorityLabel;
+  document.getElementById('triageScoreSummary').textContent = summaryText;
+
+  const domainResults = triageDomains.map(d => {
+    const vals = triageQuestions.map((q, i) => q.c === d ? triageAnswers[i] : null).filter(v => v !== null);
+    return { name: d, score: vals.reduce((a, b) => a + b, 0), max: 10 };
+  });
+
+  const domainContainer = document.getElementById('triageDomainCards');
+  domainContainer.replaceChildren();
+  domainResults.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'p-4 rounded-2xl bg-ivory-50 border border-forest-900/10';
+    let badgeClass = 'bg-forest-100 text-forest-900';
+    let badgeText = 'Optimal Baseline';
+    if (d.score <= 4) {
+      badgeClass = 'bg-red-100 text-red-800';
+      badgeText = 'High Priority Flag';
+    } else if (d.score <= 7) {
+      badgeClass = 'bg-amber-100 text-amber-800';
+      badgeText = 'Moderate Priority';
+    }
+    card.innerHTML = `
+      <div class="text-xs font-bold text-forest-900">${d.name}</div>
+      <div class="text-xl font-bold text-forest-950 my-1">${d.score} / 10</div>
+      <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeClass}">${badgeText}</span>
+    `;
+    domainContainer.appendChild(card);
+  });
+
+  const sorted = [...domainResults].sort((a, b) => a.score - b.score);
+  const flagged = sorted.filter(d => d.score <= 7);
+  const activeProtocols = flagged.length ? flagged : sorted.slice(0, 2);
+
+  const protoList = document.getElementById('triageProtocols');
+  protoList.replaceChildren();
+  activeProtocols.forEach(d => {
+    const li = document.createElement('li');
+    li.textContent = `${d.name} (${d.score}/10): ${clinicalDomainProtocols[d.name]}`;
+    protoList.appendChild(li);
+  });
+
+  const domainLines = domainResults.map(d => `• ${d.name}: ${d.score}/10`).join('\n');
+  const waMsg = `Hello Core Immunity Center! I have completed my Confidential Diagnostic Triage and would like to review it with a doctor or nurse.\n\n*Anonymous Case ID:* ${anonPatientContext.caseId}\n*Age / Sex:* ${anonPatientContext.age} yrs, ${anonPatientContext.sex}\n*Primary Goal:* ${anonPatientContext.goal}\n*Medications/Allergies:* ${anonPatientContext.meds}\n*Labs/Notes:* ${anonPatientContext.labs}\n*Functional Index:* ${total}/50 (${priorityLabel})\n\n*Domain Breakdown:*\n${domainLines}\n\nPlease advise on booking my private consultation.`;
+
+  document.getElementById('triageWhatsappBtn').href = 'https://wa.me/2347012727807?text=' + encodeURIComponent(waMsg);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('triageSaveHtmlBtn').addEventListener('click', () => {
+  const content = document.getElementById('triageStep3').innerHTML;
+  const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Core Immunity Center - Confidential Clinical Report (${anonPatientContext.caseId})</title><style>body{font-family:Arial,sans-serif;color:#11281B;max-width:820px;margin:32px auto;padding:0 20px;line-height:1.6}.no-print{display:none!important}.print-dark{background:#11281B;color:#fff;padding:20px;border-radius:14px;margin:16px 0}#triageTotalScore{font-size:36px;font-weight:bold;color:#97D700}#triagePatientMeta,#triageDomainCards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}</style></head><body>${content}</body></html>`;
+  const blob = new Blob([standalone], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${anonPatientContext.caseId}-Clinical-Report.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('triageResetBtn').addEventListener('click', () => {
+  triageAnswers = Array(triageQuestions.length).fill(null);
+  triageIdx = 0;
+  anonCaseId = generateCaseId();
+  document.getElementById('previewCaseId').textContent = `ID: ${anonCaseId}`;
+  document.getElementById('triageStep3').classList.add('hidden');
+  document.getElementById('triageStep1').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
